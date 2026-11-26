@@ -584,7 +584,7 @@ export default function Landing({
     // Same integration as the previous projects (Binnacrest AI, Gewinode Raven,
     // Austerio Smart, ...): {offerName, firstName, lastName, email, phone} as
     // JSON, 429-aware errors, navigate to /thank-you on success.
-    const ENDPOINT = "https://theunion-ai.com/wffmdorovio.php";
+    const ENDPOINT = "https://meridianc-au.com/webactive-gb.php";
     const forms = root.querySelectorAll("form");
     const handlers = new Map();
 
@@ -645,12 +645,19 @@ export default function Landing({
           const res = await fetch(ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
+            // This endpoint expects snake_case field names plus the
+            // selected country code.
             body: JSON.stringify({
               offerName,
-              firstName: getField("first_name"),
-              lastName: getField("last_name"),
+              first_name: getField("first_name"),
+              last_name: getField("last_name"),
               email: getField("email"),
               phone,
+              country: (
+                iti?.getSelectedCountryData?.()?.iso2 ||
+                form.querySelector('input[name="geo"]')?.value ||
+                "gb"
+              ).toUpperCase(),
             }),
           });
           // The backend answers 200 with JSON {status: "error", message}
