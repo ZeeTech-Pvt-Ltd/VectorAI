@@ -10,7 +10,7 @@ export const metadata = {
     template: "%s",
   },
   description:
-    "Vector Ai automates cryptocurrency trading around the clock. Join thousands of users earning stable weekly income with the powerful Vector Ai algorithm.",
+    "Vector Ai automates cryptocurrency trading around the clock. Register free and let the Vector Ai algorithm do the rest.",
   keywords: [
     "Vector Ai",
     "AI trading",

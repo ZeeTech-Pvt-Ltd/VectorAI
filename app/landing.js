@@ -163,21 +163,6 @@ export default function Landing({
       item.addEventListener("click", onClick);
     });
 
-    // --- Countdown timer (ported from original script.js) ---
-    let totalSeconds = 2160;
-    function updateTimer() {
-      const minutes = Math.floor(totalSeconds / 60);
-      const seconds = totalSeconds % 60;
-      const minEl = root.querySelector("#minutes");
-      const secEl = root.querySelector("#seconds");
-      if (minEl) minEl.textContent = String(minutes).padStart(2, "0");
-      if (secEl) secEl.textContent = String(seconds).padStart(2, "0");
-      if (totalSeconds <= 0) clearInterval(timerInterval);
-      else totalSeconds -= 1;
-    }
-    updateTimer();
-    const timerInterval = setInterval(updateTimer, 1000);
-
     // --- Fade-in reveal on scroll (ported from original script.js) ---
     const fadeEls = root.querySelectorAll(".fade-in");
     const observer = new IntersectionObserver(
@@ -687,7 +672,6 @@ export default function Landing({
     });
 
     return () => {
-      clearInterval(timerInterval);
       observer.disconnect();
       faqHandlers.forEach((handler, item) => item.removeEventListener("click", handler));
       handlers.forEach((handler, form) => form.removeEventListener("submit", handler));

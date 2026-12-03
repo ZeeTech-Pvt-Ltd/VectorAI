@@ -1000,23 +1000,23 @@ export const TITLE_SUFFIX = {
 // Meta description template per language ("<Brand> automates …").
 export const META_DESCRIPTION = {
   en: (brand) =>
-    `${brand} automates cryptocurrency trading around the clock: up to 120 transactions a day, 90% completed within three days. Register free and let the ${brand} algorithm do the rest.`,
+    `${brand} automates cryptocurrency trading around the clock. Register free and let the ${brand} algorithm do the rest.`,
   de: (brand) =>
-    `${brand} automatisiert den Kryptowährungshandel rund um die Uhr: bis zu 120 Transaktionen pro Tag, 90 % innerhalb von drei Tagen abgeschlossen. Registrieren Sie sich kostenlos und lassen Sie den ${brand}-Algorithmus den Rest erledigen.`,
+    `${brand} automatisiert den Kryptowährungshandel rund um die Uhr. Registrieren Sie sich kostenlos und lassen Sie den ${brand}-Algorithmus den Rest erledigen.`,
   fr: (brand) =>
-    `${brand} automatise le trading de cryptomonnaies 24h/24 : jusqu'à 120 transactions par jour, dont 90 % conclues en trois jours. Inscrivez-vous gratuitement et laissez l'algorithme ${brand} faire le reste.`,
+    `${brand} automatise le trading de cryptomonnaies 24h/24. Inscrivez-vous gratuitement et laissez l'algorithme ${brand} faire le reste.`,
   nl: (brand) =>
-    `${brand} automatiseert de cryptohandel de klok rond: tot 120 transacties per dag, waarvan 90% binnen drie dagen wordt afgerond. Registreer gratis en laat het ${brand}-algoritme de rest doen.`,
+    `${brand} automatiseert de cryptohandel de klok rond. Registreer gratis en laat het ${brand}-algoritme de rest doen.`,
   sv: (brand) =>
-    `${brand} automatiserar kryptohandeln dygnet runt: upp till 120 transaktioner per dag, varav 90 % slutförs inom tre dagar. Registrera dig gratis och låt ${brand}-algoritmen göra resten.`,
+    `${brand} automatiserar kryptohandeln dygnet runt. Registrera dig gratis och låt ${brand}-algoritmen göra resten.`,
   no: (brand) =>
-    `${brand} automatiserer kryptohandel døgnet rundt: opptil 120 transaksjoner per dag, hvorav 90 % fullføres innen tre dager. Registrer deg gratis og la ${brand}-algoritmen gjøre resten.`,
+    `${brand} automatiserer kryptohandel døgnet rundt. Registrer deg gratis og la ${brand}-algoritmen gjøre resten.`,
   da: (brand) =>
-    `${brand} automatiserer kryptohandel døgnet rundt: op til 120 transaktioner om dagen, hvoraf 90 % afsluttes inden for tre dage. Registrer dig gratis, og lad ${brand}-algoritmen klare resten.`,
+    `${brand} automatiserer kryptohandel døgnet rundt. Registrer dig gratis, og lad ${brand}-algoritmen klare resten.`,
   fi: (brand) =>
-    `${brand} automatisoi kryptovaluuttakaupan ympäri vuorokauden: jopa 120 kauppaa päivässä, joista 90 % toteutuu kolmessa päivässä. Rekisteröidy ilmaiseksi ja anna ${brand}-algoritmin hoitaa loput.`,
+    `${brand} automatisoi kryptovaluuttakaupan ympäri vuorokauden. Rekisteröidy ilmaiseksi ja anna ${brand}-algoritmin hoitaa loput.`,
   ja: (brand) =>
-    `${brand} は24時間365日、暗号通貨取引を自動化します：1日最大120件の取引、その90%は3日以内に完了。無料で登録して、あとは ${brand} のアルゴリズムにお任せください。`,
+    `${brand} は24時間365日、暗号通貨取引を自動化します。無料で登録して、あとは ${brand} のアルゴリズムにお任せください。`,
 };
 
 // Testimonial portrait photos per country: [0] ~69 senior, [1] ~47
