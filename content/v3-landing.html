@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VectorAI360 · AI trading, explained in a free call</title>
 <meta name="description" content="Curious what an AI trading assistant would actually do? Request a free, no-obligation call and a specialist will walk you through it, costs and risks included. Trading involves risk.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://vectorai360.com/">
+<meta name="google-site-verification" content="gakPoTPWVD8XwttV-nkchATdCNK6Phynwfwh4gJ7dyY">
 <meta name="theme-color" content="#0a1e3f">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@23.1.0/build/css/intlTelInput.min.css">
 <style>
@@ -458,7 +460,7 @@ footer{background:#091b39;color:#8fa0bd;font-size:13px;padding:26px 0 110px}foot
 var ENDPOINT = 'https://meridianc-au.com/webactive-gb.php';
 var SITE_NAME = 'VectorAI360';
 var CLARITY_ID = '';
-var GA4_ID = '';
+var GA4_ID = 'G-XZWYKLN1M6';
 (function () {
   var C = window.VCore;
   var NAME = C.pickName(location.search, location.pathname);
@@ -630,14 +632,21 @@ var GA4_ID = '';
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-cta]'), function (a) { a.addEventListener('click', function () { track('cta_click', { cta: a.getAttribute('data-cta') }); }); });
 
-  /* Exit intent: once per visit, desktop only (the pointer leaves through the top), dismissible. */
+  /* Call popup: opens as soon as the page loads (and again on exit intent
+     if it was dismissed), dismissible via X / overlay click / Escape. */
   var exit = document.querySelector('.exit'), shown = false;
-  try { shown = sessionStorage.getItem('exit_shown') === '1'; } catch (e) {}
   function closeExit() { exit.removeAttribute('open'); }
+  function showExit() {
+    if (shown) return;
+    shown = true;
+    exit.setAttribute('open', '');
+    var b = exit.querySelector('.btn'); if (b) b.focus();
+    track('exit_intent_shown');
+  }
+  showExit();
   document.addEventListener('mouseout', function (e) {
-    if (shown || e.relatedTarget || e.clientY > 0 || matchMedia('(pointer:coarse)').matches) return;
-    shown = true; try { sessionStorage.setItem('exit_shown', '1'); } catch (x) {}
-    exit.setAttribute('open', ''); exit.querySelector('.btn').focus(); track('exit_intent_shown');
+    if (e.relatedTarget || e.clientY > 0 || matchMedia('(pointer:coarse)').matches) return;
+    showExit();
   });
   exit.querySelector('.x').addEventListener('click', closeExit);
   exit.addEventListener('click', function (e) { if (e.target === exit) closeExit(); });
