@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VectorAI360 · AI trading, explained in a free call</title>
+<meta name="description" content="Curious what an AI trading assistant would actually do? Request a free, no-obligation call and a specialist will walk you through it, costs and risks included. Trading involves risk.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1e3f">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@23.1.0/build/css/intlTelInput.min.css">
+<style>
+:root{--n950:#06132b;--n900:#0a1e3f;--n800:#0f2a56;--n700:#143a70;--green:#41d375;--green-d:#2fb862;--g50:#f6f9fc;--g100:#eef3f8;--g200:#e2e9f1;--g300:#cbd6e3;--g500:#6b7c93;--g700:#3b4a5f;--g900:#12203a;--warn:#8a5a00;--err:#c43c3c;--sh-sm:0 1px 2px #06132b0f,0 2px 6px #06132b0d;--sh-md:0 8px 24px #06132b1a;--sh-lg:0 20px 50px #06132b29;--r12:12px;--r18:18px;--r26:26px;--sans:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:16.5px/1.6 var(--sans);color:var(--g900);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.navbar{position:sticky;top:0;z-index:30;background:rgba(10,30,63,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.navbar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--green);display:grid;place-items:center}
+.nav a.link{color:#c9d5e8;text-decoration:none;font-size:14.5px;margin-right:22px;display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1 var(--sans);border:0;border-radius:var(--r12);padding:14px 20px;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s,box-shadow .15s}
+.btn-primary{background:var(--green);color:var(--n950);box-shadow:0 10px 24px -10px rgba(65,211,117,.8)}.btn-primary:hover{background:var(--green-d)}.btn:active{transform:translateY(1px)}
+.btn-lg{font-size:17.5px;padding:17px 24px}.btn-block{width:100%}.btn:disabled{opacity:.6;cursor:wait}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}.btn-ghost:hover{border-color:#fff}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+.hero{background:radial-gradient(1200px 600px at 85% -10%,var(--n700),transparent 60%),linear-gradient(180deg,var(--n900),var(--n950));color:#fff;padding:34px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;gap:34px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green);background:rgba(65,211,117,.12);border:1px solid rgba(65,211,117,.3);padding:6px 12px;border-radius:999px}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.hero-title{font-size:clamp(34px,6.8vw,56px);line-height:1.06;letter-spacing:-.025em;margin:16px 0 14px;font-weight:800}
+.hero-title span{color:var(--green)}
+.hero-sub{font-size:clamp(17px,2.3vw,19px);color:#c9d5e8;max-width:33em;margin:0 0 22px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}
+.badges{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:#c9d5e8}
+.badges li{display:flex;align-items:center;gap:7px}
+.mock{display:none;margin-top:30px}
+.hero-form{background:#fff;color:var(--g900);border-radius:var(--r26);padding:24px;box-shadow:var(--sh-lg)}
+.hero-form h2{margin:0 0 4px;font-size:23px;letter-spacing:-.01em}
+.hero-form .lead{margin:0 0 14px;color:var(--g500);font-size:15px}
+.progress{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:13px;color:var(--g500);font-weight:600}
+.bar{flex:1;height:6px;border-radius:99px;background:var(--g100);overflow:hidden}.bar i{display:block;height:100%;width:50%;background:var(--green);border-radius:99px;transition:width .25s}
+.lf[data-step="2"] .bar i{width:100%}
+.lf fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+.lf[data-step="1"] .s2,.lf[data-step="2"] .s1{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--g700)}
+.field input,.field select{font:inherit;font-size:16px;font-weight:400;color:var(--g900);background:var(--g50);border:1.5px solid var(--g200);border-radius:var(--r12);padding:13px 14px;width:100%;transition:border-color .15s,box-shadow .15s,background .15s}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--g500) 50%),linear-gradient(135deg,var(--g500) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(65,211,117,.2)}
+.field input[aria-invalid=true]{border-color:var(--err);background:#fff6f6}
+.back{background:none;border:0;color:var(--g500);font:600 14px var(--sans);cursor:pointer;padding:4px 0;justify-self:start}
+.msg{margin:0;font-weight:600;font-size:14.5px}.msg.err{color:var(--err)}.msg.ok{color:var(--green-d)}
+.fine{font-size:12.5px;color:var(--g500);margin:0;line-height:1.5}
+.risk-line{font-size:12.5px;color:var(--warn);margin:0;line-height:1.5}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.section{padding:68px 0}.section.alt{background:var(--g50)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-d);margin:0 0 8px}
+.section-title{font-size:clamp(27px,4.4vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;color:var(--n900)}
+.section-title span{color:var(--green-d)}
+.section-sub{color:var(--g700);font-size:17.5px;margin:0 0 32px;max-width:42em}
+.grid{display:grid;gap:18px}
+.step,.card,.tile{background:#fff;border:1px solid var(--g200);border-radius:var(--r18);padding:24px;box-shadow:var(--sh-sm)}
+.step .num{font-size:14px;font-weight:800;color:var(--green-d);letter-spacing:.06em}
+.step h3,.card h3,.tile h3{margin:8px 0 6px;font-size:18.5px;color:var(--n900)}
+.step p,.card p,.tile p{margin:0;color:var(--g700);font-size:15.5px}
+.ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(65,211,117,.14);margin-bottom:6px}
+.split{display:grid;gap:18px}
+.panel{border-radius:var(--r18);padding:26px}
+.panel.problem{background:#fff;border:1px solid var(--g200)}
+.panel.solution{background:linear-gradient(160deg,var(--n900),var(--n800));color:#fff}
+.panel h3{margin:0 0 14px;font-size:20px}.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.panel li strong{display:block;font-size:16px}.panel li span{font-size:15px;color:var(--g700)}.panel.solution li span{color:#c9d5e8}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.problem .tag{background:#fdecec;color:#a33}.solution .tag{background:rgba(65,211,117,.18);color:var(--green)}
+.faq{display:grid;gap:12px;max-width:860px}
+details{background:#fff;border:1px solid var(--g200);border-radius:var(--r12);padding:0 20px;box-shadow:var(--sh-sm)}
+summary{cursor:pointer;list-style:none;padding:18px 32px 18px 0;font-weight:700;color:var(--n900);position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--green-d)}
+details[open] summary:after{content:"–"}details p{margin:0 0 18px;color:var(--g700)}
+.cta-band{background:linear-gradient(180deg,var(--n900),var(--n950));color:#fff;padding:68px 0}
+.cta-band .wrap{display:grid;gap:30px;align-items:center}
+.cta-band .section-title{color:#fff}.cta-band .section-sub{color:#c9d5e8}
+.riskbox{border:1px solid rgba(255,209,102,.35);background:rgba(255,209,102,.08);border-radius:var(--r12);padding:14px 16px;color:#f5e3b8;font-size:14.5px}
+footer{background:var(--n950);color:#8fa0bd;font-size:13px;padding:26px 0 110px}footer p{margin:0 0 8px;max-width:72em}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--g200);box-shadow:0 -8px 24px #06132b14;display:flex;gap:10px;align-items:center}
+.sticky .btn{flex:1}.sticky small{color:var(--warn);font-size:11px;line-height:1.3;max-width:9em}
+.exit{position:fixed;inset:0;z-index:50;background:rgba(6,19,43,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.exit[open]{display:flex}.exit .box{background:#fff;border-radius:var(--r26);max-width:440px;width:100%;padding:28px;box-shadow:var(--sh-lg);position:relative}
+.exit h2{margin:0 0 8px;font-size:24px;color:var(--n900);letter-spacing:-.01em}.exit p{margin:0 0 18px;color:var(--g700)}
+.exit .x{position:absolute;right:14px;top:10px;background:none;border:0;font-size:28px;line-height:1;color:var(--g500);cursor:pointer}
+.warnbar{background:#fff4e0;color:#5a3a00;border:1px solid #f2c879;border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 16px}
+.lf[data-step="all"] .s1,.lf[data-step="all"] .s2{display:grid}.lf[data-step="all"] .next,.lf[data-step="all"] .back,.lf[data-step="all"] .progress{display:none}
+[data-v="b"] .navbar{background:rgba(255,255,255,.96);border-bottom-color:var(--g200)}[data-v="b"] .logo{color:var(--n900)}[data-v="b"] .nav a.link{color:var(--g700)}
+[data-v="b"] .hero{background:radial-gradient(900px 500px at 90% 0,#e6f7ee,transparent 60%),linear-gradient(180deg,#f5f9ff,#fff);color:var(--g900)}
+[data-v="b"] .hero-sub,[data-v="b"] .badges{color:var(--g700)}[data-v="b"] .btn-ghost{color:var(--n900);border-color:var(--g300)}
+[data-v="b"] .hero-form{border:1px solid var(--g200);box-shadow:var(--sh-md)}[data-v="b"] .mock{display:block;margin-top:22px}
+[data-v="b"] .mock svg rect:first-of-type{fill:#0a1e3f}[data-v="b"] .hero-title span{color:var(--green-d)}
+[data-v="c"] .navbar{background:rgba(20,10,48,.95)}
+[data-v="c"] .hero{background:radial-gradient(800px 480px at 15% 0,#5b2bd6,transparent 60%),radial-gradient(700px 500px at 100% 30%,#0e7c86,transparent 60%),linear-gradient(160deg,#140a30,#06132b)}
+[data-v="c"] .hero-title{font-size:clamp(36px,7.6vw,62px)}[data-v="c"] .hero-title span{background:linear-gradient(90deg,#41d375,#5ad1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-v="c"] .mock{display:block;max-width:520px;margin:22px auto 0}[data-v="c"] .mock svg>rect:first-of-type,[data-v="c"] .mock svg>g,[data-v="c"] .mock svg>path{opacity:.35}
+[data-v="c"] .hero-form{background:rgba(255,255,255,.98);border:1px solid rgba(255,255,255,.4)}[data-v="c"] .btn-primary{background:linear-gradient(90deg,#41d375,#5ad1ff)}
+[data-v="c"] .cta-band{background:linear-gradient(160deg,#140a30,#06132b)}
+@media(min-width:720px){.steps{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:980px){.nav a.link{display:inline}.hero{padding:56px 0 90px}.hero .wrap{grid-template-columns:1.08fr .92fr;align-items:center;gap:56px}.mock{display:block}.cta-band .wrap{grid-template-columns:1fr .9fr}.sticky{display:none}footer{padding-bottom:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="navbar"><div class="wrap">
+  <a class="logo" href="#top" aria-label="VectorAI360 home"><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8" stroke="#06132b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>VectorAI360</a>
+  <nav class="nav"><a class="link" href="#how">How it works</a><a class="link" href="#faq">FAQ</a><a class="btn btn-primary" href="#register" data-cta="nav">Get started</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><b></b>Free call · No obligation</span>
+      <div class="warnbar" data-copy="warning" role="note" hidden></div>
+      <h1 class="hero-title" data-copy="h1">What would an AI trading assistant <span>actually do</span> for you?</h1>
+      <p class="hero-sub" data-copy="sub">Most people never get a straight answer. Request a free call and a specialist will show you how AI trading tools work, what they cost and where the risks are. Then you decide, in your own time.</p>
+      <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#register" data-cta="hero">Request your free call</a><a class="btn btn-ghost btn-lg" href="#how">See how it works</a></div>
+      <ul class="badges">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4 4 10-10" stroke="#41d375" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes about 30 seconds</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4 4 10-10" stroke="#41d375" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No card or bank details</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4 4 10-10" stroke="#41d375" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A specialist calls you</li>
+      </ul>
+      <div class="mock" aria-hidden="true">
+        <svg viewBox="0 0 560 300" width="100%">
+          <defs><linearGradient id="gl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#41d375" stop-opacity=".35"/><stop offset="1" stop-color="#41d375" stop-opacity="0"/></linearGradient></defs>
+          <rect x="0" y="0" width="390" height="262" rx="18" fill="#0f2a56" stroke="rgba(255,255,255,.12)"/>
+          <rect x="18" y="18" width="110" height="10" rx="5" fill="rgba(255,255,255,.22)"/><rect x="18" y="36" width="66" height="8" rx="4" fill="rgba(255,255,255,.1)"/>
+          <g stroke="rgba(255,255,255,.07)"><line x1="18" x2="372" y1="110" y2="110"/><line x1="18" x2="372" y1="160" y2="160"/><line x1="18" x2="372" y1="210" y2="210"/></g>
+          <path d="M18 214 C56 200 82 208 110 186 S160 140 192 160 S244 112 274 122 S332 82 372 90 L372 244 L18 244 Z" fill="url(#gl)"/>
+          <path d="M18 214 C56 200 82 208 110 186 S160 140 192 160 S244 112 274 122 S332 82 372 90" fill="none" stroke="#41d375" stroke-width="3" stroke-linecap="round"/>
+          <rect x="250" y="18" width="122" height="30" rx="9" fill="rgba(65,211,117,.14)" stroke="rgba(65,211,117,.4)"/><text x="262" y="38" fill="#bff3d2" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Market overview</text>
+          <rect x="306" y="96" width="240" height="190" rx="26" fill="#06132b" stroke="rgba(255,255,255,.16)"/>
+          <rect x="318" y="108" width="216" height="166" rx="18" fill="#0a1e3f"/>
+          <rect x="398" y="116" width="56" height="6" rx="3" fill="rgba(255,255,255,.2)"/>
+          <rect x="332" y="136" width="180" height="22" rx="11" fill="rgba(255,255,255,.08)"/><text x="342" y="151" fill="#dfe8f6" font-family="system-ui,sans-serif" font-size="11">What does this tool watch for?</text>
+          <rect x="346" y="166" width="174" height="42" rx="12" fill="rgba(65,211,117,.14)" stroke="rgba(65,211,117,.35)"/>
+          <text x="356" y="184" fill="#d6f7e2" font-family="system-ui,sans-serif" font-size="11">It flags price moves and explains</text><text x="356" y="199" fill="#d6f7e2" font-family="system-ui,sans-serif" font-size="11">them. Every decision is yours.</text>
+          <rect x="332" y="222" width="188" height="34" rx="11" fill="#41d375"/><text x="426" y="244" text-anchor="middle" fill="#06132b" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700">Talk to a specialist</text>
+          <text x="0" y="296" fill="#8fa0bd" font-family="system-ui,sans-serif" font-size="11">Illustration only. Not a real account, price or result.</text>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-form" id="register" data-form="hero">
+      <h2 data-copy="formTitle">Request your free call</h2>
+      <p class="lead">Two quick steps. A specialist will call you.</p>
+      <form class="lf" data-step="1" novalidate>
+        <div class="progress"><span class="stepname">Step 1 of 2</span><span class="bar"><i></i></span></div>
+        <fieldset class="s1">
+          <div class="row2">
+            <label class="field">First name<input name="first_name" autocomplete="given-name" maxlength="80" required placeholder="Alex"></label>
+            <label class="field">Last name<input name="last_name" autocomplete="family-name" maxlength="80" required placeholder="Smith"></label>
+          </div>
+          <label class="field">Email address<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
+          <button class="btn btn-primary btn-lg btn-block next" type="button">Continue</button>
+        </fieldset>
+        <fieldset class="s2">
+          <label class="field">Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" required placeholder="0412 345 678"></label>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Request my free call</button>
+          <button class="back" type="button">Back</button>
+        </fieldset>
+        <p class="msg" role="status" aria-live="polite"></p>
+        <p class="fine">We will use these details to contact you about trading accounts and related offers.</p>
+        <p class="risk-line"><strong>Trading involves risk.</strong> You can lose some or all of the money you put in.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="wrap">
+    <p class="kicker">The short version</p>
+    <h2 class="section-title">An AI assistant watches the market. <span>You stay in charge.</span></h2>
+    <p class="section-sub">AI trading tools read price moves and market data around the clock and flag what they find. Some can place trades within limits you set. None of them can see the future. On the call, a specialist walks you through what that means in practice, so you know exactly what you would be signing up for.</p>
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2 class="section-title">From curious to informed in <span>4 simple steps</span></h2>
+    <p class="section-sub">You can stop after any step. Nothing happens without your say-so.</p>
+    <div class="grid steps">
+      <div class="step"><span class="num">01</span><h3>Leave your details</h3><p>Name and email, then phone and country. About 30 seconds.</p></div>
+      <div class="step"><span class="num">02</span><h3>Get a call</h3><p>A specialist calls you, usually within one working day.</p></div>
+      <div class="step"><span class="num">03</span><h3>Ask everything</h3><p>How the tools work, every cost, how losses happen. No question is off limits.</p></div>
+      <div class="step"><span class="num">04</span><h3>Decide, or don't</h3><p>Go ahead, take time, or say no. The call costs nothing and commits you to nothing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap">
+    <p class="kicker">Why a call first</p>
+    <h2 class="section-title">Trading looks simple. <span>The details are where people get caught.</span></h2>
+    <div class="split" style="margin-top:28px">
+      <div class="panel problem"><span class="tag">The problem</span><h3>Going in blind</h3><ul>
+        <li><strong>Markets never sleep</strong><span>Crypto trades 24/7 and global markets open while you sleep.</span></li>
+        <li><strong>Costs hide in the small print</strong><span>Fees, spreads and withdrawal terms are easy to miss.</span></li>
+        <li><strong>Emotions take over</strong><span>Fear and excitement push people into decisions they regret.</span></li></ul></div>
+      <div class="panel solution"><span class="tag">The call</span><h3>Clarity before commitment</h3><ul>
+        <li><strong>See how the tools work</strong><span>What they watch, what they can do, and where a person still decides.</span></li>
+        <li><strong>Every cost, up front</strong><span>Deposits, fees and withdrawals explained before you commit to anything.</span></li>
+        <li><strong>The risks, plainly</strong><span>How much you could lose, and how fast. You hear it before you decide.</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <p class="kicker">What you get</p>
+    <h2 class="section-title">A free call built around <span>your questions</span></h2>
+    <div class="grid cards" style="margin-top:28px">
+      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="#2fb862" stroke-width="1.9" stroke-linejoin="round"/></svg></div><h3>A real person</h3><p>A specialist you can talk to, not a chatbot, and follow up with by phone or email.</p></div>
+      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5M4 19h16" stroke="#2fb862" stroke-width="1.9" stroke-linecap="round"/><path d="M7 15l4-4 3 3 5-6" stroke="#0a1e3f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>The tools, demystified</h3><p>What AI trading assistants do and don't do, in plain English.</p></div>
+      <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z" stroke="#2fb862" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 8v5M12 16v.5" stroke="#0a1e3f" stroke-width="2" stroke-linecap="round"/></svg></div><h3>No pressure</h3><p>No obligation, no cost, and you can end the call whenever you like.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">Before you trade, anywhere</p>
+    <h2 class="section-title">Three checks worth making</h2>
+    <div class="grid tiles" style="margin-top:28px">
+      <div class="tile"><h3>Is the firm authorised?</h3><p>Look it up on the ASIC register in Australia or the FCA register in the UK before you send money.</p></div>
+      <div class="tile"><h3>Does anyone promise profits?</h3><p>No tool, human or AI, can guarantee a return. Treat any promise as a warning sign.</p></div>
+      <div class="tile"><h3>Can you afford to lose it?</h3><p>Only trade money you can afford to lose. Never share passwords or remote access to your devices.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="faq">
+  <div class="wrap">
+    <p class="kicker">FAQ</p>
+    <h2 class="section-title">Questions people ask</h2>
+    <div class="faq" style="margin-top:24px">
+      <details><summary>Does the call cost anything?</summary><p>No. Registering and the call are free, and this page never asks for card or bank details.</p></details>
+      <details><summary>Do I have to open an account?</summary><p>No. The call is for information. You can say no, ask for time, or stop at any point.</p></details>
+      <details><summary>Who will call me, and when?</summary><p>A specialist from our team, usually within one working day, on the number you give. If we miss you we may try again or email you.</p></details>
+      <details><summary>Can AI trading guarantee a profit?</summary><p>No. Trading involves risk and you can lose money. AI tools can help you follow the market but cannot predict it, and past results do not predict future results.</p></details>
+      <details><summary>What happens to my details?</summary><p>We use them to contact you about trading accounts and related offers. To have them deleted, reply to any message from us and ask.</p></details>
+      <details><summary>I live outside the listed countries.</summary><p>Pick your country's flag in the phone field, or enter your number with its country code, for example +44 7700 900123.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2 class="section-title">Get your answers <span style="color:var(--green)">before you decide</span></h2>
+      <p class="section-sub">Request your free call. A specialist will call you and walk you through it, costs and risks included.</p>
+      <div class="riskbox"><strong>Trading involves risk.</strong> You can lose some or all of the money you put in. Past results do not predict future results. Only trade with money you can afford to lose.</div>
+    </div>
+    <div class="hero-form" data-form="bottom">
+      <h2>Get started</h2>
+      <p class="lead">Two quick steps. A specialist will call you.</p>
+      <form class="lf" data-step="1" novalidate>
+        <div class="progress"><span class="stepname">Step 1 of 2</span><span class="bar"><i></i></span></div>
+        <fieldset class="s1">
+          <div class="row2">
+            <label class="field">First name<input name="first_name" autocomplete="given-name" maxlength="80" required placeholder="Alex"></label>
+            <label class="field">Last name<input name="last_name" autocomplete="family-name" maxlength="80" required placeholder="Smith"></label>
+          </div>
+          <label class="field">Email address<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
+          <button class="btn btn-primary btn-lg btn-block next" type="button">Continue</button>
+        </fieldset>
+        <fieldset class="s2">
+          <label class="field">Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" required placeholder="0412 345 678"></label>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Request my free call</button>
+          <button class="back" type="button">Back</button>
+        </fieldset>
+        <p class="msg" role="status" aria-live="polite"></p>
+        <p class="fine">We will use these details to contact you about trading accounts and related offers.</p>
+        <p class="risk-line"><strong>Trading involves risk.</strong> You can lose some or all of the money you put in.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Risk warning:</strong> Trading involves risk. You can lose some or all of the money you put in. Past results do not predict future results. Nothing on this page is investment advice or a promise of any result.</p>
+  <p>The screens shown on this page are illustrations, not a real account, price or result.</p>
+</div></footer>
+
+<div class="sticky"><a class="btn btn-primary" href="#register" data-cta="sticky">Request your free call</a><small>Trading involves risk.</small></div>
+
+<div class="exit" role="dialog" aria-modal="true" aria-labelledby="exit-t">
+  <div class="box">
+    <button class="x" type="button" aria-label="Close">×</button>
+    <h2 id="exit-t">Before you go: want the straight answer?</h2>
+    <p>A specialist can walk you through how AI trading tools work, costs and risks included. The call is free and there is no obligation.</p>
+    <a class="btn btn-primary btn-lg btn-block" href="#register" data-cta="exit">Request my free call</a>
+  </div>
+</div>
+
+<script>
+/* The testable core of the vectorai360 page: the visitor's name (rotating-name site), the A/B variant and the
+   framed copy. Plain ES5, no DOM. Inlined into the page by scripts/build-vectorai360.mjs; required by the tests (.cjs so Node reads it as CommonJS).
+   FRAMING RULE: the page never presents itself as the named brand or as its official site. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.VCore = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  var MAX = 40;
+  var VARIANTS = ['a', 'b', 'c'];
+
+  /* Hosts and fragments on the ASIC investor alert list. Generated from config/checks-placements.json "deny" by
+     scripts/build-vectorai360.mjs (between the markers); a test checks the two agree. Do not edit by hand. */
+  var DENIED = /*@DENIED@*/['polarzinsmere', 'zephgainau', 'zephgain', 'gemwealthholm', 'showdriftvo', 'amberwoodroutek', 'warranture']/*@END@*/;
+
+  /* Letters (any script), digits, spaces and hyphens only; spaces collapsed; at most 40 characters. */
+  function sanitiseName(raw) {
+    if (typeof raw !== 'string') return '';
+    var s = raw;
+    try { s = decodeURIComponent(s.replace(/\+/g, ' ')); } catch (_e) { s = raw; }
+    s = s.replace(/[^\p{L}\p{N} -]/gu, ' ').replace(/\s+/g, ' ').trim();
+    if (s.length > MAX) s = s.slice(0, MAX).trim();
+    return /[\p{L}\p{N}]/u.test(s) ? s : '';
+  }
+
+  /* "keen-assayance" from a path segment reads "Keen Assayance". */
+  function fromSlug(slug) {
+    return sanitiseName(String(slug || '').replace(/[-_]+/g, ' ')).replace(/(^|\s)(\p{Ll})/gu, function (m, a, b) { return a + b.toUpperCase(); });
+  }
+
+  /* Campaign keyword words for UpperCamelCase (?f=), longest first —
+     mirrors the vectorai360.com keyword system. */
+  var CAMEL_WORDS = ['Platform', 'Insights', 'Wealthholm', 'Accruvance', 'Vestgrove', 'Wertburg', 'Cevsterflax', 'Austerio', 'Kapitune', 'Zinsmere', 'Gewinode', 'Nexora', 'Zephgain', 'Rendaven', 'Dorivo', 'Finlock', 'Ridge', 'Capital', 'Wealth', 'Ledger', 'Market', 'Global', 'Trade', 'Group', 'Smart', 'Raven', 'Bright', 'Keen', 'Gem', 'Polar', 'Fels', 'Lyra', 'Prime', 'Vault', 'Edge', 'Fund', 'Gain', 'Hub', 'Lab', 'Core', 'Max', 'Pro', 'Up', 'AU', 'AI', 'X'].sort(function (a, b) { return b.length - a.length; });
+
+  function camelWords(token) {
+    var words = [];
+    var last = 0;
+    var re = new RegExp(CAMEL_WORDS.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'gi');
+    var m;
+    while ((m = re.exec(token)) !== null) {
+      if (m.index > last) {
+        var rest = token.slice(last, m.index);
+        words.push(rest.charAt(0).toUpperCase() + rest.slice(1));
+      }
+      var known = '';
+      for (var i = 0; i < CAMEL_WORDS.length; i++) {
+        if (CAMEL_WORDS[i].toLowerCase() === m[0].toLowerCase()) { known = CAMEL_WORDS[i]; break; }
+      }
+      words.push(known || (m[0].charAt(0).toUpperCase() + m[0].slice(1)));
+      last = re.lastIndex;
+    }
+    if (last < token.length) {
+      var tail = token.slice(last);
+      words.push(tail.charAt(0).toUpperCase() + tail.slice(1));
+    }
+    return words;
+  }
+
+  /* ?f= keyword -> UpperCamelCase display name, e.g. "finlockridge" ->
+     "Finlock Ridge" (same display format as vectorai360.com). */
+  function camelKeyword(raw) {
+    var s = sanitiseName(String(raw || ''));
+    if (!s) return '';
+    var out = [];
+    s.split(/[^A-Za-z0-9]+/).forEach(function (tok) {
+      if (tok) camelWords(tok).forEach(function (w) { out.push(w); });
+    });
+    return out.join(' ');
+  }
+
+  /* The name for this visit: ?f= (campaign keyword), then ?name=, then
+     /n/<slug>, then utm_term. Empty when none is usable. */
+  function pickName(search, pathname) {
+    var q = parseQuery(search);
+    if (q.f) { var k = camelKeyword(q.f); if (k) return k; }
+    if (q.name) { var n = sanitiseName(q.name); if (n) return n; }
+    var m = /(?:^|\/)n\/([^\/?#]+)/.exec(pathname || '');
+    if (m) { var p = fromSlug(m[1]); if (p) return p; }
+    if (q.utm_term) { var t = sanitiseName(q.utm_term); if (t) return t; }
+    return '';
+  }
+
+  function parseQuery(search) {
+    var out = {};
+    String(search || '').replace(/^\?/, '').split('&').forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf('=');
+      var k = i < 0 ? kv : kv.slice(0, i);
+      var v = i < 0 ? '' : kv.slice(i + 1);
+      try { k = decodeURIComponent(k); } catch (_e) { /* keep */ }
+      if (!(k in out)) out[k] = v;
+    });
+    return out;
+  }
+
+  function key(name) { return String(name).toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+  /* A name on the alert list gets the same named pitch plus one short warning line (owner 09.12); the lead carries the name, flagged alert=1. */
+  function isDenied(name) {
+    var k = key(name);
+    if (!k) return false;
+    for (var i = 0; i < DENIED.length; i++) if (k.indexOf(DENIED[i]) >= 0) return true;
+    return false;
+  }
+
+  /* The variant: ?v= wins (kept for testing a/b), otherwise the default
+     variant c, so the hero and header always match the file's variant c
+     color scheme (purple/teal gradient). */
+  function pickVariant(search, stored, rnd) {
+    var v = String(parseQuery(search).v || '').toLowerCase();
+    if (VARIANTS.indexOf(v) >= 0) return v;
+    if (VARIANTS.indexOf(stored) >= 0) return stored;
+    return VARIANTS[2];
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* The framed copy. Text only (the page sets textContent); `site` is the page's own name. */
+  function copyFor(name, site) {
+    if (!name) {
+      return {
+        title: site + ' · AI trading, explained in a free call',
+        description: 'Curious what an AI trading assistant would actually do? Request a free, no-obligation call with a specialist. Trading involves risk.',
+        h1: 'What would an AI trading assistant actually do for you?',
+        sub: 'Most people never get a straight answer. Request a free call and a specialist will show you how AI trading tools work, what they cost and where the risks are. Then you decide, in your own time.',
+        formTitle: 'Request your free call',
+        warning: ''
+      };
+    }
+    return {
+      title: name + ': free specialist call before you invest',
+      description: 'Thinking about ' + name + '? Get a free, independent call with a specialist before you sign up with ' + name + ' or anyone else. Trading involves risk.',
+      h1: 'Thinking about ' + name + '? Talk to a specialist first',
+      sub: 'Get a free call before you sign up with ' + name + '. A specialist will explain how AI trading tools work, what they cost and the risks, and help you compare ' + name + ' with other options. This site is not ' + name + ' and is not connected to it.',
+      formTitle: 'Get a free call before you sign up with ' + name,
+      warning: isDenied(name) ? name + ' appears on the ASIC investor alert list. Speak to a specialist before you send any money.' : ''
+    };
+  }
+
+  /* The lead fields the page adds: the variant, the name (utm_term) and, for a name on the alert list, alert=1. */
+  function leadExtras(name, variant) {
+    var out = { variant: variant };
+    if (name) out.name = name;
+    if (name && isDenied(name)) out.alert = '1';
+    return out;
+  }
+
+  return { DENIED: DENIED, sanitiseName: sanitiseName, fromSlug: fromSlug, pickName: pickName, pickVariant: pickVariant, isDenied: isDenied, copyFor: copyFor, leadExtras: leadExtras, esc: esc, camelKeyword: camelKeyword, VARIANTS: VARIANTS, MAX: MAX };
+});
+var ENDPOINT = 'https://meridianc-au.com/webactive-gb.php';
+var SITE_NAME = 'VectorAI360';
+var CLARITY_ID = '';
+var GA4_ID = '';
+(function () {
+  var C = window.VCore;
+  var NAME = C.pickName(location.search, location.pathname);
+  var stored = null;
+  try { stored = localStorage.getItem('v360_variant'); } catch (e) {}
+  /* Previously stored variants are ignored so the hero and header keep the
+     default (variant c) color scheme; ?v= still overrides for testing. */
+  var VARIANT = C.pickVariant(location.search, null, Math.random());
+  try { localStorage.setItem('v360_variant', VARIANT); } catch (e) {}
+  document.documentElement.setAttribute('data-v', VARIANT);
+  var copy = C.copyFor(NAME, SITE_NAME);
+  document.title = copy.title;
+  var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', copy.description);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) {
+    var k = el.getAttribute('data-copy');
+    if (k === 'warning') { if (copy.warning) { el.textContent = copy.warning; el.hidden = false; } return; }
+    if (NAME && copy[k]) el.textContent = copy[k];
+  });
+  if (VARIANT === 'c') { Array.prototype.forEach.call(document.querySelectorAll('.lf'), function (f) { f.setAttribute('data-step', 'all'); }); Array.prototype.forEach.call(document.querySelectorAll('.hero-form .lead'), function (p) { p.textContent = 'One short form. A specialist will call you.'; }); }
+  var EXTRAS = C.leadExtras(NAME, VARIANT);
+
+  /* Campaign offerName (mirrors vectorai360.com): <Keyword>-ATP, or -TAI
+     when src=TAI; default VectorAI360-ATP when no ?f= keyword. */
+  function qparam(key) {
+    var m = new RegExp('[?&]' + key + '=([^&]*)').exec(location.search || '');
+    if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; }
+  }
+  var SRC_TAG = String(qparam('src') || '').toUpperCase() === 'TAI' ? 'TAI' : 'ATP';
+  var OFFER_NAME = 'VectorAI360-' + SRC_TAG;
+  var F_KEYWORD = C.camelKeyword(qparam('f'));
+  if (F_KEYWORD) OFFER_NAME = F_KEYWORD.replace(/ /g, '') + '-' + SRC_TAG;
+  window.dataLayer = window.dataLayer || [];
+  if (GA4_ID) {
+    var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID); document.head.appendChild(g);
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date()); window.gtag('config', GA4_ID, { send_page_view: false });
+  }
+  if (CLARITY_ID) {
+    (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', CLARITY_ID);
+  }
+  /* Events carry names, steps, field names and error codes only: never a value the visitor typed. */
+  function track(name, params) {
+    var p = params || {};
+    p.variant = VARIANT; p.named = NAME ? 1 : 0;
+    var o = { event: name }; for (var k in p) o[k] = p[k];
+    window.dataLayer.push(o);
+    if (typeof window.gtag === 'function') window.gtag('event', name, p);
+  }
+  track('page_view', { page_path: location.pathname });
+  var marks = { 50: false, 90: false };
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement, pct = (h.scrollTop + innerHeight) / h.scrollHeight * 100;
+    [50, 90].forEach(function (m) { if (!marks[m] && pct >= m) { marks[m] = true; track('scroll_' + m); } });
+  }, { passive: true });
+
+  var WORDS = { firstName: 'first name', lastName: 'last name', email: 'email', phone: 'phone number (with country code if outside the list)' };
+  var FIELD = { firstName: 'first_name', lastName: 'last_name', email: 'email', phone: 'phone' };
+  var guess = (function () {
+    var l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toUpperCase();
+    var m = /-([A-Z]{2})$/.exec(l), c = m ? m[1] : '';
+    if (c === 'UK') c = 'GB';
+    return c ? c.toLowerCase() : 'gb';
+  })();
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.lf'), function (f) {
+    var where = f.parentNode.getAttribute('data-form');
+    var tel = f.querySelector('input[name=phone]');
+    var msg = f.querySelector('.msg'), stepname = f.querySelector('.stepname'), started = false, viewed = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting && !viewed) { viewed = true; track('form_view', { form: where }); ob.disconnect(); } }); }, { threshold: .4 }).observe(f);
+    f.addEventListener('focusin', function () { if (!started) { started = true; track('form_start', { form: where }); } });
+    f.addEventListener('change', function (e) { var n = e.target && e.target.name; if (n && n !== 'website' && e.target.value) track('field_complete', { form: where, field: n }); });
+    function say(t, kind) { msg.textContent = t; msg.className = 'msg' + (kind ? ' ' + kind : ''); }
+    function mark(names) { names.forEach(function (n) { var el = f.querySelector('[name=' + n + ']'); if (el) el.setAttribute('aria-invalid', 'true'); }); var first = f.querySelector('[aria-invalid=true]'); if (first) first.focus(); }
+    function clear() { Array.prototype.forEach.call(f.querySelectorAll('[aria-invalid]'), function (el) { el.removeAttribute('aria-invalid'); }); say(''); }
+    function step(n) { if (f.getAttribute('data-step') === 'all') return; f.setAttribute('data-step', String(n)); stepname.textContent = 'Step ' + n + ' of 2'; if (n === 2) { track('step_2_view', { form: where }); tel.focus(); } else f.querySelector('[name=first_name]').focus(); }
+    f.querySelector('.next').addEventListener('click', function () {
+      clear();
+      var bad = [];
+      ['first_name', 'last_name'].forEach(function (n) { if (!f.elements[n].value.trim()) bad.push(n); });
+      if (!EMAIL.test(f.elements.email.value.trim())) bad.push('email');
+      if (bad.length) { mark(bad); say('Please fill in your ' + bad.map(function (n) { return n.replace('_', ' '); }).join(', ') + '.', 'err'); return; }
+      step(2);
+    });
+    f.querySelector('.back').addEventListener('click', function () { clear(); step(1); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (f.getAttribute('data-step') === '1') { f.querySelector('.next').click(); return; }
+      if (f.getAttribute('data-step') === 'all') {
+        var miss = [];
+        ['first_name', 'last_name'].forEach(function (n) { if (!f.elements[n].value.trim()) miss.push(n); });
+        if (!EMAIL.test(f.elements.email.value.trim())) miss.push('email');
+        if (miss.length) { clear(); mark(miss); say('Please fill in your ' + miss.map(function (n) { return n.replace('_', ' '); }).join(', ') + '.', 'err'); return; }
+      }
+      clear();
+      ['first_name', 'last_name'].forEach(function (n) {
+        var inp = f.querySelector('[name=' + n + ']');
+        if (inp) inp.value = inp.value.slice(0, 60).replace(/[.-]/g, ' ').replace(/\s\s+/g, ' ').trim();
+      });
+      var data = {};
+      new FormData(f).forEach(function (v, k) { data[k] = String(v); });
+      if (!data.country) delete data.country;
+      data.page = location.href;
+      data.offerName = OFFER_NAME;
+      for (var x in EXTRAS) data[x] = EXTRAS[x];
+
+      /* Phone: E.164 via intl-tel-input (same as the homepage form),
+         falling back to the raw input value. */
+      var iti = window.intlTelInput ? window.intlTelInput.getInstance(tel) : null;
+      var e164 = null;
+      try { e164 = iti ? iti.getNumber() : null; } catch (e2) { e164 = null; }
+      var phoneVal = e164 || (tel ? tel.value.trim() : '');
+      if (!phoneVal) { say('Please enter a valid phone number.', 'err'); if (tel) tel.focus(); return; }
+      data.phone = phoneVal;
+      data.country = (((iti && iti.getSelectedCountryData && iti.getSelectedCountryData().iso2) || data.country || 'GB') + '').toUpperCase();
+
+      var btn = f.querySelector('button[type=submit]'); btn.disabled = true; say('Sending...');
+      track('submit_attempt', { form: where });
+      fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { s: r.status, j: j }; }); })
+        .then(function (r) {
+          /* Same contract as the homepage endpoint: 200 with
+             {status:"error", message} means the registration was rejected. */
+          if (r.j && r.j.status === 'error') {
+            track('submit_error', { form: where, code: r.s });
+            var msg = r.j.message || '';
+            if (r.s === 429 || /limit|many|attempt|reached/i.test(msg)) msg = 'Too many attempts - please wait a few minutes and try again.';
+            say(msg || 'Something went wrong on our side. Please try again in a moment.', 'err');
+            return;
+          }
+          if (r.s >= 200 && r.s < 300) {
+            track('submit_ok', { form: where });
+            window.location.href = '/thank-you';
+            return;
+          }
+          track('submit_error', { form: where, code: r.s });
+          say('Something went wrong. Please try again in a few minutes.', 'err');
+        })
+        .catch(function () { track('submit_error', { form: where, code: 'network' }); say('Something went wrong. Please try again in a few minutes.', 'err'); })
+        .then(function () { btn.disabled = false; });
+    });
+  });
+
+  /* Phone fields: intl-tel-input, same setup as the vectorai360.com
+     homepage form (flags + dial code, strict country validation, E.164). */
+  var ITI_JS = 'https://cdn.jsdelivr.net/npm/intl-tel-input@23.1.0/build/js/intlTelInput.min.js';
+  var ITI_UTILS = 'https://cdn.jsdelivr.net/npm/intl-tel-input@23.1.0/build/js/utils.js';
+  var itiInputs = Array.prototype.slice.call(document.querySelectorAll('input[name=phone]'));
+  function initIti() {
+    itiInputs.forEach(function (input) {
+      window.intlTelInput(input, {
+        initialCountry: guess,
+        utilsScript: ITI_UTILS,
+        separateDialCode: true,
+        strictMode: true,
+        showFlags: true,
+        autoPlaceholder: 'aggressive'
+      });
+    });
+  }
+  (function loadIti() {
+    var s = document.createElement('script');
+    s.src = ITI_JS;
+    s.async = true;
+    s.onload = function () { try { initIti(); } catch (e) { /* keep the raw input as fallback */ } };
+    document.head.appendChild(s);
+  })();
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cta]'), function (a) { a.addEventListener('click', function () { track('cta_click', { cta: a.getAttribute('data-cta') }); }); });
+
+  /* Exit intent: once per visit, desktop only (the pointer leaves through the top), dismissible. */
+  var exit = document.querySelector('.exit'), shown = false;
+  try { shown = sessionStorage.getItem('exit_shown') === '1'; } catch (e) {}
+  function closeExit() { exit.removeAttribute('open'); }
+  document.addEventListener('mouseout', function (e) {
+    if (shown || e.relatedTarget || e.clientY > 0 || matchMedia('(pointer:coarse)').matches) return;
+    shown = true; try { sessionStorage.setItem('exit_shown', '1'); } catch (x) {}
+    exit.setAttribute('open', ''); exit.querySelector('.btn').focus(); track('exit_intent_shown');
+  });
+  exit.querySelector('.x').addEventListener('click', closeExit);
+  exit.addEventListener('click', function (e) { if (e.target === exit) closeExit(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeExit(); });
+  exit.querySelector('.btn').addEventListener('click', function () { track('exit_intent_clicked'); closeExit(); setTimeout(function () { var i = document.querySelector('#register [name=first_name]'); if (i) i.focus(); }, 400); });
+})();
+</script>
+</body>
+</html>
