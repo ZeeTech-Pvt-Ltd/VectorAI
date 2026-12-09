@@ -633,8 +633,8 @@ var GA4_ID = 'G-XZWYKLN1M6';
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-cta]'), function (a) { a.addEventListener('click', function () { track('cta_click', { cta: a.getAttribute('data-cta') }); }); });
 
-  /* Call popup: opens as soon as the page loads (and again on exit intent
-     if it was dismissed), dismissible via X / overlay click / Escape. */
+  /* Call popup: opens 15 seconds after the page loads (and again on exit
+     intent if it was dismissed), dismissible via X / overlay click / Escape. */
   var exit = document.querySelector('.exit'), shown = false;
   function closeExit() { exit.removeAttribute('open'); }
   function showExit() {
@@ -644,7 +644,7 @@ var GA4_ID = 'G-XZWYKLN1M6';
     var b = exit.querySelector('.btn'); if (b) b.focus();
     track('exit_intent_shown');
   }
-  showExit();
+  setTimeout(showExit, 15000);
   document.addEventListener('mouseout', function (e) {
     if (e.relatedTarget || e.clientY > 0 || matchMedia('(pointer:coarse)').matches) return;
     showExit();
