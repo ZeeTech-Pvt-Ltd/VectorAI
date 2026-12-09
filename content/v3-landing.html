@@ -149,7 +149,7 @@ footer{background:#091b39;color:#8fa0bd;font-size:13px;padding:26px 0 110px}foot
     </div>
     <div class="hero-form" id="register" data-form="hero">
       <h2 data-copy="formTitle">Request your free call</h2>
-      <p class="lead">One short form. A specialist will call you.</p>
+      <p class="lead">Two quick steps. A specialist will call you.</p>
       <form class="lf" data-step="1" novalidate>
         <div class="progress"><span class="stepname">Step 1 of 2</span><span class="bar"><i></i></span></div>
         <fieldset class="s1">
@@ -261,7 +261,7 @@ footer{background:#091b39;color:#8fa0bd;font-size:13px;padding:26px 0 110px}foot
     </div>
     <div class="hero-form" data-form="bottom">
       <h2>Get started</h2>
-      <p class="lead">One short form. A specialist will call you.</p>
+      <p class="lead">Two quick steps. A specialist will call you.</p>
       <form class="lf" data-step="1" novalidate>
         <div class="progress"><span class="stepname">Step 1 of 2</span><span class="bar"><i></i></span></div>
         <fieldset class="s1">
@@ -477,10 +477,7 @@ var GA4_ID = '';
     if (k === 'warning') { if (copy.warning) { el.textContent = copy.warning; el.hidden = false; } return; }
     if (NAME && copy[k]) el.textContent = copy[k];
   });
-  /* The hero/header use the variant b colors, but the form stays the
-     single-step layout (all fields visible, no progress bar). */
-  Array.prototype.forEach.call(document.querySelectorAll('.lf'), function (f) { f.setAttribute('data-step', 'all'); });
-  Array.prototype.forEach.call(document.querySelectorAll('.hero-form .lead'), function (p) { p.textContent = 'One short form. A specialist will call you.'; });
+  if (VARIANT === 'c') { Array.prototype.forEach.call(document.querySelectorAll('.lf'), function (f) { f.setAttribute('data-step', 'all'); }); Array.prototype.forEach.call(document.querySelectorAll('.hero-form .lead'), function (p) { p.textContent = 'One short form. A specialist will call you.'; }); }
   var EXTRAS = C.leadExtras(NAME, VARIANT);
 
   /* Campaign offerName (mirrors vectorai360.com): <Keyword>-ATP, or -TAI
