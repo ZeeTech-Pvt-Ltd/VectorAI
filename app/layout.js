@@ -35,7 +35,7 @@ export const metadata = {
       "Vector Ai automates cryptocurrency trading around the clock. Register free and let the Vector Ai algorithm do the rest.",
   },
   icons: {
-    icon: "/logo.svg",
+    icon: "/favicon.svg",
   },
 };
 
