@@ -46,39 +46,52 @@ export default function Thanks({ lang: serverLang, country: serverCountry }) {
   const t = THANKS[state.lang] || THANKS.en;
 
   return (
-    <div
-      className="container"
-      style={{ maxWidth: "700px", padding: "100px 15px", textAlign: "center" }}
-    >
-      <h1 className="title" style={{ fontSize: "44px", marginBottom: "24px" }}>
-        {t.title}
-      </h1>
-      <p
-        style={{
-          fontSize: "18px",
-          lineHeight: 1.6,
-          color: "#4d4d4d",
-          marginBottom: "36px",
-        }}
+    <>
+      <style>{`
+        body {
+          background: radial-gradient(900px 500px at 90% 0, #e6f7ee, transparent 60%),
+            linear-gradient(180deg, #f5f9ff, #fff);
+          color: #12203a;
+        }
+        .thanks-btn { transition: background .15s; }
+        .thanks-btn:hover { background: #2fb862 !important; }
+      `}</style>
+      <div
+        className="container"
+        style={{ maxWidth: "700px", padding: "100px 15px", textAlign: "center" }}
       >
-        {t.body}
-      </p>
-      <a
-        href="/"
-        style={{
-          display: "inline-block",
-          background: "#0177fb",
-          color: "#fff",
-          fontWeight: 700,
-          fontSize: "18px",
-          textTransform: "uppercase",
-          textDecoration: "none",
-          borderRadius: "50px",
-          padding: "18px 48px",
-        }}
-      >
-        {t.back}
-      </a>
-    </div>
+        <h1 className="title" style={{ fontSize: "44px", marginBottom: "24px", color: "#12203a" }}>
+          {t.title}
+        </h1>
+        <p
+          style={{
+            fontSize: "18px",
+            lineHeight: 1.6,
+            color: "#3b4a5f",
+            marginBottom: "36px",
+          }}
+        >
+          {t.body}
+        </p>
+        <a
+          href="/"
+          className="thanks-btn"
+          style={{
+            display: "inline-block",
+            background: "#41d375",
+            color: "#06132b",
+            fontWeight: 700,
+            fontSize: "18px",
+            textTransform: "uppercase",
+            textDecoration: "none",
+            borderRadius: "12px",
+            padding: "18px 48px",
+            boxShadow: "0 10px 24px -10px rgba(65,211,117,.8)",
+          }}
+        >
+          {t.back}
+        </a>
+      </div>
+    </>
   );
 }
