@@ -569,22 +569,24 @@ var GA4_ID = 'G-XZWYKLN1M6';
         var inp = f.querySelector('[name=' + n + ']');
         if (inp) inp.value = inp.value.slice(0, 60).replace(/[.-]/g, ' ').replace(/\s\s+/g, ' ').trim();
       });
-      var data = {};
-      new FormData(f).forEach(function (v, k) { data[k] = String(v); });
-      if (!data.country) delete data.country;
-      data.page = location.href;
-      data.offerName = OFFER_NAME;
-      for (var x in EXTRAS) data[x] = EXTRAS[x];
-
-      /* Phone: E.164 via intl-tel-input (same as the homepage form),
-         falling back to the raw input value. */
+      /* Phone: E.164 via intl-tel-input, falling back to the raw value. */
       var iti = window.intlTelInput ? window.intlTelInput.getInstance(tel) : null;
       var e164 = null;
       try { e164 = iti ? iti.getNumber() : null; } catch (e2) { e164 = null; }
       var phoneVal = e164 || (tel ? tel.value.trim() : '');
       if (!phoneVal) { say('Please enter a valid phone number.', 'err'); if (tel) tel.focus(); return; }
-      data.phone = phoneVal;
-      data.country = (((iti && iti.getSelectedCountryData && iti.getSelectedCountryData().iso2) || data.country || 'GB') + '').toUpperCase();
+
+      /* Lead payload: camelCase fields + custom campaign fields. */
+      var data = {
+        email: f.querySelector('[name=email]').value.trim(),
+        firstName: f.querySelector('[name=first_name]').value.trim(),
+        lastName: f.querySelector('[name=last_name]').value.trim(),
+        phone: phoneVal,
+        offerName: OFFER_NAME,
+        custom1: location.origin + '/',
+        custom2: location.href,
+        custom3: VARIANT
+      };
 
       var btn = f.querySelector('button[type=submit]'); btn.disabled = true; say('Sending...');
       track('submit_attempt', { form: where });
