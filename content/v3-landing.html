@@ -490,14 +490,17 @@ var GA4_ID = 'G-XZWYKLN1M6';
   if (VARIANT === 'c') { Array.prototype.forEach.call(document.querySelectorAll('.lf'), function (f) { f.setAttribute('data-step', 'all'); }); Array.prototype.forEach.call(document.querySelectorAll('.hero-form .lead'), function (p) { p.textContent = 'One short form. A specialist will call you.'; }); }
   var EXTRAS = C.leadExtras(NAME, VARIANT);
 
-  /* Campaign offerName (mirrors vectorai360.com): <Keyword>-ATP, or -TAI
-     when src=TAI; default VectorAI360-ATP when no ?f= keyword. */
+  /* Campaign offerName: <Keyword>-<src> using the ?src= value as the tag;
+     default VectorAI360-ATP when no ?f= keyword. */
   function qparam(key) {
     var m = new RegExp('[?&]' + key + '=([^&]*)').exec(location.search || '');
     if (!m) return '';
     try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; }
   }
-  var SRC_TAG = String(qparam('src') || '').toUpperCase() === 'TAI' ? 'TAI' : 'ATP';
+  /* The ?src= value becomes the offer tag (e.g. TAI, ST); ATP is the
+     fallback when src is missing or not a short alphanumeric code. */
+  var SRC_TAG = (qparam('src') || '').toUpperCase();
+  if (!/^[A-Z0-9]{1,12}$/.test(SRC_TAG)) SRC_TAG = 'ATP';
   var OFFER_NAME = 'VectorAI360-' + SRC_TAG;
   var F_KEYWORD = C.camelKeyword(qparam('f'));
   if (F_KEYWORD) OFFER_NAME = F_KEYWORD.replace(/ /g, '') + '-' + SRC_TAG;
