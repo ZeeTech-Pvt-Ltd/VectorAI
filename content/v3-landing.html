@@ -105,6 +105,7 @@ footer{background:#091b39;color:#8fa0bd;font-size:13px;padding:26px 0 110px}foot
 [data-v="b"] .hero{background:radial-gradient(900px 500px at 90% 0,#e6f7ee,transparent 60%),linear-gradient(180deg,#f5f9ff,#fff);color:var(--g900)}
 [data-v="b"] .hero-sub,[data-v="b"] .badges{color:var(--g700)}[data-v="b"] .btn-ghost{color:var(--n900);border-color:var(--g300)}
 [data-v="b"] .hero-form{border:1px solid var(--g200);box-shadow:var(--sh-md)}[data-v="b"] .mock{display:block;margin-top:22px}
+[data-v="a"] .mock{display:block;margin-top:22px}.mock-img{display:none}[data-v="a"] .mock-img-a{display:block}[data-v="b"] .mock-img-b{display:block}
 [data-v="b"] .mock svg rect:first-of-type{fill:#0a1e3f}[data-v="b"] .hero-title span{color:var(--green-d)}
 [data-v="c"] .navbar{background:rgba(20,10,48,.95)}
 [data-v="c"] .hero{background:radial-gradient(800px 480px at 15% 0,#5b2bd6,transparent 60%),radial-gradient(700px 500px at 100% 30%,#0e7c86,transparent 60%),linear-gradient(160deg,#140a30,#06132b)}
@@ -138,11 +139,12 @@ footer{background:#091b39;color:#8fa0bd;font-size:13px;padding:26px 0 110px}foot
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4 4 10-10" stroke="#41d375" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A specialist calls you</li>
       </ul>
             <div class="mock" aria-hidden="true">
-        <img src="/hero.png" alt="" style="width:100%;max-width:728px;display:block;margin:0 auto 0 0;border-radius:18px">
+        <img class="mock-img mock-img-a" src="/VectorAI360%20Trade%20Smarter%20with%20AI.png" alt="" style="width:100%;max-width:560px;margin:0 auto 0 0;border-radius:18px">
+        <img class="mock-img mock-img-b" src="/vectorai360-img03-v1.png" alt="" style="width:100%;max-width:728px;margin:0 auto 0 0;border-radius:18px">
       </div>
     </div>
     <div class="hero-form" id="register" data-form="hero">
-      <h2 data-copy="formTitle">Request your free call</h2>
+      <h2 data-copy="formTitle" data-form-title>Request your free call</h2>
       <p class="lead">Two quick steps. A specialist will call you.</p>
       <form class="lf" data-step="1" novalidate>
         <div class="progress"><span class="stepname">Step 1 of 2</span><span class="bar"><i></i></span></div>
@@ -254,7 +256,7 @@ footer{background:#091b39;color:#8fa0bd;font-size:13px;padding:26px 0 110px}foot
       <div class="riskbox"><strong>Trading involves risk.</strong> You can lose some or all of the money you put in. Past results do not predict future results. Only trade with money you can afford to lose.</div>
     </div>
     <div class="hero-form" data-form="bottom">
-      <h2>Get started</h2>
+      <h2 data-form-title>Get started</h2>
       <p class="lead">Two quick steps. A specialist will call you.</p>
       <form class="lf" data-step="1" novalidate>
         <div class="progress"><span class="stepname">Step 1 of 2</span><span class="bar"><i></i></span></div>
@@ -403,14 +405,15 @@ footer{background:#091b39;color:#8fa0bd;font-size:13px;padding:26px 0 110px}foot
     return false;
   }
 
-  /* The variant: ?v= wins (kept for testing a/c), otherwise the default
-     variant b, so the hero and header always match the file's variant b
-     color scheme (light ice header and hero). */
+  /* The variant: ?v= wins (kept for testing a/b/c), then the visitor's
+     stored variant (a or b), otherwise a random 50/50 a/b pick — the
+     A/B test went live 17.12.2026. */
   function pickVariant(search, stored, rnd) {
     var v = String(parseQuery(search).v || '').toLowerCase();
     if (VARIANTS.indexOf(v) >= 0) return v;
-    if (VARIANTS.indexOf(stored) >= 0) return stored;
-    return VARIANTS[1];
+    if (stored === 'a' || stored === 'b') return stored;
+    var r = (typeof rnd === 'number' && rnd >= 0 && rnd < 1) ? rnd : Math.random();
+    return r < 0.5 ? 'a' : 'b';
   }
 
   function esc(s) {
@@ -456,16 +459,28 @@ var GA4_ID = 'G-XZWYKLN1M6';
 (function () {
   var C = window.VCore;
   var NAME = C.pickName(location.search, location.pathname);
+  /* Stored variant: the 90-day first-party cookie ab_variant first
+     (client spec), then localStorage for visitors from before the split.
+     The visitor keeps whichever version they got on their first visit. */
   var stored = null;
-  try { stored = localStorage.getItem('v360_variant'); } catch (e) {}
-  /* Previously stored variants are ignored so the hero and header keep the
-     default (variant b) color scheme; ?v= still overrides for testing. */
-  var VARIANT = C.pickVariant(location.search, null, Math.random());
+  try {
+    var cm = /(?:^|;\s*)ab_variant=([ab])(?:;|$)/.exec(document.cookie);
+    stored = cm ? cm[1] : localStorage.getItem('v360_variant');
+  } catch (e) {}
+  var VARIANT = C.pickVariant(location.search, stored, Math.random());
   try { localStorage.setItem('v360_variant', VARIANT); } catch (e) {}
+  try { document.cookie = 'ab_variant=' + VARIANT + '; max-age=7776000; path=/; samesite=lax'; } catch (e) {}
   document.documentElement.setAttribute('data-v', VARIANT);
   var copy = C.copyFor(NAME, SITE_NAME);
   document.title = copy.title;
   var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', copy.description);
+  /* Form A/B split: variant a sees form A's heading in both form spots,
+     variant b sees form B's. Named-campaign copy (data-copy loop below)
+     still wins when the visitor arrived with a name. */
+  var FORM_TITLES = { a: 'Request your free call', b: 'Get started' };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-form-title]'), function (el) {
+    el.textContent = FORM_TITLES[VARIANT] || el.textContent;
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) {
     var k = el.getAttribute('data-copy');
     if (k === 'warning') { if (copy.warning) { el.textContent = copy.warning; el.hidden = false; } return; }
