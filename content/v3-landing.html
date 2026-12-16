@@ -140,11 +140,16 @@ footer{background:#091b39;color:#8fa0bd;font-size:13px;padding:26px 0 110px}foot
       </ul>
             <div class="mock" aria-hidden="true">
         <img class="mock-img mock-img-a" src="/VectorAI360%20Trade%20Smarter%20with%20AI.png" alt="" style="width:100%;max-width:560px;margin:0 auto 0 0;border-radius:18px">
+        <img class="mock-img mock-img-a" src="/vectorai360-img03-v2.png" alt="" style="width:100%;max-width:728px;margin:14px auto 0 0;border-radius:12px">
+        <img class="mock-img mock-img-a" src="/vectorai360-img01-v2.png" alt="" style="width:300px;max-width:100%;margin:14px auto 0 0;border-radius:12px">
+        <img class="mock-img mock-img-a" src="/vectorai360-img02-v2.png" alt="" style="width:320px;max-width:100%;margin:14px auto 0 0;border-radius:10px">
         <img class="mock-img mock-img-b" src="/vectorai360-img03-v1.png" alt="" style="width:100%;max-width:728px;margin:0 auto 0 0;border-radius:18px">
+        <img class="mock-img mock-img-b" src="/vectorai360-img01-v1.png" alt="" style="width:300px;max-width:100%;margin:14px auto 0 0;border-radius:12px">
+        <img class="mock-img mock-img-b" src="/vectorai360-img02-v1.png" alt="" style="width:320px;max-width:100%;margin:14px auto 0 0;border-radius:10px">
       </div>
     </div>
     <div class="hero-form" id="register" data-form="hero">
-      <h2 data-copy="formTitle" data-form-title>Request your free call</h2>
+      <h2 data-copy="formTitle">Request your free call</h2>
       <p class="lead">Two quick steps. A specialist will call you.</p>
       <form class="lf" data-step="1" novalidate>
         <div class="progress"><span class="stepname">Step 1 of 2</span><span class="bar"><i></i></span></div>
@@ -256,7 +261,7 @@ footer{background:#091b39;color:#8fa0bd;font-size:13px;padding:26px 0 110px}foot
       <div class="riskbox"><strong>Trading involves risk.</strong> You can lose some or all of the money you put in. Past results do not predict future results. Only trade with money you can afford to lose.</div>
     </div>
     <div class="hero-form" data-form="bottom">
-      <h2 data-form-title>Get started</h2>
+      <h2>Get started</h2>
       <p class="lead">Two quick steps. A specialist will call you.</p>
       <form class="lf" data-step="1" novalidate>
         <div class="progress"><span class="stepname">Step 1 of 2</span><span class="bar"><i></i></span></div>
@@ -474,13 +479,6 @@ var GA4_ID = 'G-XZWYKLN1M6';
   var copy = C.copyFor(NAME, SITE_NAME);
   document.title = copy.title;
   var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', copy.description);
-  /* Form A/B split: variant a sees form A's heading in both form spots,
-     variant b sees form B's. Named-campaign copy (data-copy loop below)
-     still wins when the visitor arrived with a name. */
-  var FORM_TITLES = { a: 'Request your free call', b: 'Get started' };
-  Array.prototype.forEach.call(document.querySelectorAll('[data-form-title]'), function (el) {
-    el.textContent = FORM_TITLES[VARIANT] || el.textContent;
-  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) {
     var k = el.getAttribute('data-copy');
     if (k === 'warning') { if (copy.warning) { el.textContent = copy.warning; el.hidden = false; } return; }
