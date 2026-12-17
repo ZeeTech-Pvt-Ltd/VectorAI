@@ -117,6 +117,26 @@ footer{background:#091b39;color:#8fa0bd;font-size:13px;padding:26px 0 110px}foot
 @media(min-width:980px){.nav a.link{display:inline}.hero{padding:56px 0 90px}.hero .wrap{grid-template-columns:1.08fr .92fr;align-items:center;gap:56px}.mock{display:block}.cta-band .wrap{grid-template-columns:1fr .9fr}.sticky{display:none}footer{padding-bottom:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<script>
+(function () {
+function fireLead(form) {
+var label = (form && (form.id || form.name || form.className || "").trim()) || "form";
+if (typeof gtag === "function") {
+gtag("event", "generate_lead", {
+event_category: "lead",
+event_label: label,
+value: 1
+});
+return;
+}
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({ event: "generate_lead" });
+}
+document.addEventListener("submit", function (e) {
+if (e.target && e.target.tagName === "FORM") fireLead(e.target);
+}, true);
+})();
+</script>
 </head>
 <body>
 <header class="navbar"><div class="wrap">
