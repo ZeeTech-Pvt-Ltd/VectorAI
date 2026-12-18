@@ -164,7 +164,7 @@ if (e.target && e.target.tagName === "FORM") fireLead(e.target);
       </div>
     </div>
     <div class="hero-form" id="register" data-form="hero">
-      <h2 data-copy="formTitle">Request your free call</h2>
+      <h2 data-copy="formTitle" data-form-title>Request your free call</h2>
       <p class="lead">Two quick steps. A specialist will call you.</p>
       <form class="lf" data-step="1" novalidate>
         <div class="progress"><span class="stepname">Step 1 of 2</span><span class="bar"><i></i></span></div>
@@ -288,7 +288,7 @@ if (e.target && e.target.tagName === "FORM") fireLead(e.target);
       </div>
     </div>
     <div class="hero-form" data-form="bottom">
-      <h2>Get started</h2>
+      <h2 data-form-title>Get started</h2>
       <p class="lead">Two quick steps. A specialist will call you.</p>
       <form class="lf" data-step="1" novalidate>
         <div class="progress"><span class="stepname">Step 1 of 2</span><span class="bar"><i></i></span></div>
@@ -506,6 +506,13 @@ var GA4_ID = 'G-XZWYKLN1M6';
   var copy = C.copyFor(NAME, SITE_NAME);
   document.title = copy.title;
   var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', copy.description);
+  /* Form A/B split: variant a sees form A's heading in both form spots,
+     variant b sees form B's. Named-campaign copy (data-copy loop below)
+     still wins when the visitor arrived with a name. */
+  var FORM_TITLES = { a: 'Request your free call', b: 'Get started' };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-form-title]'), function (el) {
+    el.textContent = FORM_TITLES[VARIANT] || el.textContent;
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) {
     var k = el.getAttribute('data-copy');
     if (k === 'warning') { if (copy.warning) { el.textContent = copy.warning; el.hidden = false; } return; }
