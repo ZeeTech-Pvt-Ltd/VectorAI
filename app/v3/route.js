@@ -22,6 +22,10 @@ export async function GET(request) {
 
   let out = html;
   out = out.replace(
+    /<html lang="en">/,
+    `<html lang="en" data-country="${country}">`
+  );
+  out = out.replace(
     /(<h1 class="hero-title" data-copy="h1">)[\s\S]*?(<\/h1>)/,
     (m, open, close) => open + conf.headline + close
   );

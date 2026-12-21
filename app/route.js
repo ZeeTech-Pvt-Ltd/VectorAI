@@ -23,6 +23,11 @@ export async function GET(request) {
   const conf = await getCountryConfig(country);
 
   let out = html;
+  // Expose the country to the page (used for country-wise offer names).
+  out = out.replace(
+    /<html lang="en">/,
+    `<html lang="en" data-country="${country}">`
+  );
   // Headline (keeps the accent <span> when the config provides one).
   out = out.replace(
     /(<h1 class="hero-title" data-copy="h1">)[\s\S]*?(<\/h1>)/,
