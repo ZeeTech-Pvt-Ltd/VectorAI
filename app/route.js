@@ -1,13 +1,19 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { abVariantSetCookie } from "../lib/ab-assign";
-import { countryFromRequest, getCountryConfig } from "../lib/country-config";
+import {
+  countryFromRequest,
+  getCountryVersions,
+  versionPayload,
+  versionCss,
+} from "../lib/country-config";
 
 // Main homepage: serves content/v3-landing.html byte-for-byte at / (the
-// VectorAI360 v3 page). New visitors are assigned an A/B variant by
-// strict alternation (server-side counter + 90-day cookie). Country-based
-// hero content (GB / AU / default) is injected per request: headline,
-// text, hero images and optional color overrides, with no rebuild needed.
+// VectorAI360 v3 page). New visitors are assigned an A/B/C/D variant by
+// strict alternation (server-side counter + 90-day cookie, 25/25/25/25).
+// The page renders version A content server-side; the client swaps in the
+// visitor's version (headline, text, buttons, form titles and colours)
+// from the injected V360_VERSIONS map once the variant is known.
 export const dynamic = "force-dynamic";
 
 export async function GET(request) {
@@ -20,7 +26,9 @@ export async function GET(request) {
   if (setCookie) headers["set-cookie"] = setCookie;
 
   const country = countryFromRequest(request);
-  const conf = await getCountryConfig(country);
+  const versions = await getCountryVersions(country);
+  const payload = JSON.stringify(versionPayload(versions));
+  const css = versionCss(versions).trim();
 
   let out = html;
   // Expose the country to the page (used for country-wise offer names).
@@ -28,33 +36,24 @@ export async function GET(request) {
     /<html lang="en">/,
     `<html lang="en" data-country="${country}">`
   );
-  // Headline (keeps the accent <span> when the config provides one).
+  // Server-rendered copy stays version A (the control); the client applies
+  // the visitor's version after the variant is known.
   out = out.replace(
     /(<h1 class="hero-title" data-copy="h1">)[\s\S]*?(<\/h1>)/,
-    (m, open, close) => open + conf.headline + close
+    (m, open, close) => open + versions.a.headline + close
   );
-  // Main hero text.
   out = out.replace(
     /(<p class="hero-sub" data-copy="sub">)[\s\S]*?(<\/p>)/,
-    (m, open, close) => open + conf.text + close
+    (m, open, close) => open + versions.a.text + close
   );
-  // Hero images per A/B variant.
+  // Per-version content map + colour overrides, injected after the page CSS
+  // so the same selectors win the cascade.
   out = out.replace(
-    /src="\/vectorai360-img02-v2\.png"/,
-    `src="${conf.imageA}"`
+    "</head>",
+    `<script>window.V360_VERSIONS=${payload};</script>${
+      css ? `<style id="v360-version-css">${css}</style>` : ""
+    }</head>`
   );
-  out = out.replace(
-    /src="\/vectorai360-img03-v1\.png"/,
-    `src="${conf.imageB}"`
-  );
-  // Optional country color overrides (injected after the page CSS so the
-  // same selectors win the cascade without touching the page's styles).
-  if (conf.colors && typeof conf.colors.css === "string" && conf.colors.css.trim()) {
-    out = out.replace(
-      "</head>",
-      `<style id="country-colors">${conf.colors.css}</style></head>`
-    );
-  }
 
   return new Response(out, { headers });
 }

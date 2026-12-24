@@ -107,12 +107,6 @@ footer{background:#091b39;color:#8fa0bd;font-size:13px;padding:26px 0 110px}foot
 [data-v="b"] .hero-form{border:1px solid var(--g200);box-shadow:var(--sh-md)}[data-v="b"] .mock{display:block;margin-top:22px}
 [data-v="a"] .mock{display:block;margin-top:22px}.mock-img{display:none}[data-v="a"] .mock-img-a{display:block}[data-v="b"] .mock-img-b{display:block}
 [data-v="b"] .mock svg rect:first-of-type{fill:#0a1e3f}[data-v="b"] .hero-title span{color:var(--green-d)}
-[data-v="c"] .navbar{background:rgba(20,10,48,.95)}
-[data-v="c"] .hero{background:radial-gradient(800px 480px at 15% 0,#5b2bd6,transparent 60%),radial-gradient(700px 500px at 100% 30%,#0e7c86,transparent 60%),linear-gradient(160deg,#140a30,#06132b)}
-[data-v="c"] .hero-title{font-size:clamp(36px,7.6vw,62px)}[data-v="c"] .hero-title span{background:linear-gradient(90deg,#41d375,#5ad1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-[data-v="c"] .mock{display:block;max-width:520px;margin:22px auto 0}[data-v="c"] .mock svg>rect:first-of-type,[data-v="c"] .mock svg>g,[data-v="c"] .mock svg>path{opacity:.35}
-[data-v="c"] .hero-form{background:rgba(255,255,255,.98);border:1px solid rgba(255,255,255,.4)}[data-v="c"] .btn-primary{background:linear-gradient(90deg,#41d375,#5ad1ff)}
-[data-v="c"] .cta-band{background:linear-gradient(160deg,#140a30,#06132b)}
 @media(min-width:720px){.steps{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:980px){.nav a.link{display:inline}.hero{padding:56px 0 90px}.hero .wrap{grid-template-columns:1.08fr .92fr;align-items:center;gap:56px}.mock{display:block}.cta-band .wrap{grid-template-columns:1fr .9fr}.sticky{display:none}footer{padding-bottom:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -341,7 +335,7 @@ if (e.target && e.target.tagName === "FORM") fireLead(e.target);
   else root.VCore = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   var MAX = 40;
-  var VARIANTS = ['a', 'b', 'c'];
+  var VARIANTS = ['a', 'b', 'c', 'd'];
 
   /* Hosts and fragments on the ASIC investor alert list. Generated from config/checks-placements.json "deny" by
      scripts/build-vectorai360.mjs (between the markers); a test checks the two agree. Do not edit by hand. */
@@ -437,15 +431,18 @@ if (e.target && e.target.tagName === "FORM") fireLead(e.target);
     return false;
   }
 
-  /* The variant: ?v= wins (kept for testing a/b/c), then the visitor's
-     stored variant (a or b), otherwise a random 50/50 a/b pick — the
-     A/B test went live 17.12.2026. */
+  /* The variant: ?v= wins (kept for testing a/b/c/d), then the visitor's
+     stored variant (a/b/c/d), otherwise a random 25/25/25/25 pick — the
+     A/B/C/D test went live 24.12.2026. */
   function pickVariant(search, stored, rnd) {
     var v = String(parseQuery(search).v || '').toLowerCase();
     if (VARIANTS.indexOf(v) >= 0) return v;
-    if (stored === 'a' || stored === 'b') return stored;
+    if (VARIANTS.indexOf(stored) >= 0) return stored;
     var r = (typeof rnd === 'number' && rnd >= 0 && rnd < 1) ? rnd : Math.random();
-    return r < 0.5 ? 'a' : 'b';
+    if (r < 0.25) return 'a';
+    if (r < 0.5) return 'b';
+    if (r < 0.75) return 'c';
+    return 'd';
   }
 
   function esc(s) {
@@ -496,29 +493,58 @@ var GA4_ID = 'G-XZWYKLN1M6';
      The visitor keeps whichever version they got on their first visit. */
   var stored = null;
   try {
-    var cm = /(?:^|;\s*)ab_variant=([ab])(?:;|$)/.exec(document.cookie);
+    var cm = /(?:^|;\s*)ab_variant=([abcd])(?:;|$)/.exec(document.cookie);
     stored = cm ? cm[1] : localStorage.getItem('v360_variant');
   } catch (e) {}
   var VARIANT = C.pickVariant(location.search, stored, Math.random());
-  try { localStorage.setItem('v360_variant', VARIANT); } catch (e) {}
-  try { document.cookie = 'ab_variant=' + VARIANT + '; max-age=7776000; path=/; samesite=lax'; } catch (e) {}
+  /* A ?v= preview must not overwrite the visitor's real variant. */
+  var V_FORCED = /(?:^|[?&])v=([abcd])(?:&|$)/i.test(location.search || '');
+  if (!V_FORCED) {
+    try { localStorage.setItem('v360_variant', VARIANT); } catch (e) {}
+    try { document.cookie = 'ab_variant=' + VARIANT + '; max-age=7776000; path=/; samesite=lax'; } catch (e) {}
+  }
   document.documentElement.setAttribute('data-v', VARIANT);
   var copy = C.copyFor(NAME, SITE_NAME);
   document.title = copy.title;
   var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', copy.description);
-  /* Form A/B split: variant a sees form A's heading in both form spots,
-     variant b sees form B's. Named-campaign copy (data-copy loop below)
-     still wins when the visitor arrived with a name. */
-  var FORM_TITLES = { a: 'Request your free call', b: 'Get started' };
-  Array.prototype.forEach.call(document.querySelectorAll('[data-form-title]'), function (el) {
-    el.textContent = FORM_TITLES[VARIANT] || el.textContent;
-  });
+  /* Version content (A/B/C/D, 25/25/25/25): the server injects
+     window.V360_VERSIONS per country (a = A, the page as is; b/c/d carry
+     the client's copy). The visitor's version swaps the hero headline,
+     sub, CTAs and form titles; colours come from the injected CSS keyed
+     on [data-v] (+ [data-country]). Named-campaign copy (data-copy loop
+     below) still wins when the visitor arrived with a name. */
+  var VERSIONS_MAP = window.V360_VERSIONS || null;
+  if (VERSIONS_MAP && !NAME) {
+    var vc = VERSIONS_MAP[VARIANT];
+    if (vc) {
+      var h1El = document.querySelector('.hero-title');
+      if (h1El) h1El.innerHTML = vc.headline;
+      var subEl = document.querySelector('.hero-sub');
+      if (subEl) subEl.textContent = vc.text;
+      var btnTxt = vc.button;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-cta="hero"],[data-cta="sticky"]'), function (el) {
+        el.textContent = btnTxt;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('button[type=submit]'), function (el) {
+        el.textContent = btnTxt;
+      });
+      var ft = vc.formTitle || btnTxt;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-form-title]'), function (el) {
+        el.textContent = ft;
+      });
+    }
+  } else if (!NAME) {
+    /* Fallback when the injected map is missing: keep the original split. */
+    var FORM_TITLES = { a: 'Request your free call', b: 'Get started' };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-form-title]'), function (el) {
+      el.textContent = FORM_TITLES[VARIANT] || el.textContent;
+    });
+  }
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) {
     var k = el.getAttribute('data-copy');
     if (k === 'warning') { if (copy.warning) { el.textContent = copy.warning; el.hidden = false; } return; }
     if (NAME && copy[k]) el.textContent = copy[k];
   });
-  if (VARIANT === 'c') { Array.prototype.forEach.call(document.querySelectorAll('.lf'), function (f) { f.setAttribute('data-step', 'all'); }); Array.prototype.forEach.call(document.querySelectorAll('.hero-form .lead'), function (p) { p.textContent = 'One short form. A specialist will call you.'; }); }
   var EXTRAS = C.leadExtras(NAME, VARIANT);
 
   /* Campaign offerName: <Keyword>-<src> using the ?src= value as the tag;

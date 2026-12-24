@@ -1,11 +1,16 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { abVariantSetCookie } from "../../lib/ab-assign";
-import { countryFromRequest, getCountryConfig } from "../../lib/country-config";
+import {
+  countryFromRequest,
+  getCountryVersions,
+  versionPayload,
+  versionCss,
+} from "../../lib/country-config";
 
 // Serves content/v3-landing.html byte-for-byte at /v3 (VectorAI360 v3 page).
-// Same A/B strict-alternation assignment and country-based hero injection
-// as the homepage route.
+// Same A/B/C/D strict-alternation assignment (25/25/25/25) and version
+// injection as the homepage route.
 export const dynamic = "force-dynamic";
 
 export async function GET(request) {
@@ -18,7 +23,9 @@ export async function GET(request) {
   if (setCookie) headers["set-cookie"] = setCookie;
 
   const country = countryFromRequest(request);
-  const conf = await getCountryConfig(country);
+  const versions = await getCountryVersions(country);
+  const payload = JSON.stringify(versionPayload(versions));
+  const css = versionCss(versions).trim();
 
   let out = html;
   out = out.replace(
@@ -27,26 +34,18 @@ export async function GET(request) {
   );
   out = out.replace(
     /(<h1 class="hero-title" data-copy="h1">)[\s\S]*?(<\/h1>)/,
-    (m, open, close) => open + conf.headline + close
+    (m, open, close) => open + versions.a.headline + close
   );
   out = out.replace(
     /(<p class="hero-sub" data-copy="sub">)[\s\S]*?(<\/p>)/,
-    (m, open, close) => open + conf.text + close
+    (m, open, close) => open + versions.a.text + close
   );
   out = out.replace(
-    /src="\/vectorai360-img02-v2\.png"/,
-    `src="${conf.imageA}"`
+    "</head>",
+    `<script>window.V360_VERSIONS=${payload};</script>${
+      css ? `<style id="v360-version-css">${css}</style>` : ""
+    }</head>`
   );
-  out = out.replace(
-    /src="\/vectorai360-img03-v1\.png"/,
-    `src="${conf.imageB}"`
-  );
-  if (conf.colors && typeof conf.colors.css === "string" && conf.colors.css.trim()) {
-    out = out.replace(
-      "</head>",
-      `<style id="country-colors">${conf.colors.css}</style></head>`
-    );
-  }
 
   return new Response(out, { headers });
 }
