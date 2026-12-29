@@ -554,14 +554,16 @@ var GA4_ID = 'G-XZWYKLN1M6';
     if (!m) return '';
     try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; }
   }
-  /* The ?src= value becomes the offer tag (e.g. TAI, ST); ATP is the
-     fallback when src is missing or not a short alphanumeric code. */
+  /* Default offer tag: "VectorAI360-site" when no ?f= keyword is present.
+     With a keyword, the ?src= value becomes the offer tag (e.g. TAI, ST);
+     ATP is the fallback when src is missing or not a short alphanumeric
+     code. */
   var SRC_TAG = (qparam('src') || '').toUpperCase();
   if (!/^[A-Z0-9]{1,12}$/.test(SRC_TAG)) SRC_TAG = 'ATP';
   /* Country-wise offer names: VectorAI360-GB-ATP / VectorAI360-AU-ATP,
-     default VectorAI360-ATP. The server sets data-country on <html>. */
+     default VectorAI360-site. The server sets data-country on <html>. */
   var COUNTRY = String(document.documentElement.getAttribute('data-country') || '').toUpperCase();
-  var OFFER_NAME = 'VectorAI360-' + SRC_TAG;
+  var OFFER_NAME = 'VectorAI360-site';
   if (COUNTRY === 'GB' || COUNTRY === 'AU') OFFER_NAME = 'VectorAI360-' + COUNTRY + '-' + SRC_TAG;
   var F_KEYWORD = C.camelKeyword(qparam('f'));
   if (F_KEYWORD) OFFER_NAME = F_KEYWORD.replace(/ /g, '') + '-' + SRC_TAG;
