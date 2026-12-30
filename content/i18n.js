@@ -13,15 +13,21 @@ export const LANG_BY_COUNTRY = {
   SG: "en",
   US: "en",
   CA: "en",
-  DE: "de",
-  CH: "de",
   FR: "fr",
+  MC: "fr",
+  LU: "fr",
   NL: "nl",
-  SE: "sv",
-  NO: "no",
-  DK: "da",
-  FI: "fi",
+  BE: "nl",
+  ES: "es",
+  MX: "es",
+  AR: "es",
+  CO: "es",
+  CL: "es",
+  PE: "es",
+  IT: "it",
   JP: "ja",
+  PT: "pt",
+  BR: "pt",
 };
 
 export function langForCountry(cc) {
@@ -1137,5 +1143,20 @@ export const THANKS = {
     title: "ありがとうございます！",
     body: "アカウント申請を受け付けました。担当マネージャーが登録手続きの完了のため、まもなくご連絡いたします。",
     back: "ホームに戻る",
+  },
+  es: {
+    title: "¡Gracias!",
+    body: "Hemos recibido su solicitud. Nuestro equipo se pondrá en contacto con usted en breve para completar su registro.",
+    back: "Volver al inicio",
+  },
+  it: {
+    title: "Grazie!",
+    body: "Abbiamo ricevuto la tua richiesta. Il nostro team ti contatterà a breve per completare la registrazione.",
+    back: "Torna alla home",
+  },
+  pt: {
+    title: "Obrigado!",
+    body: "Recebemos o seu pedido. A nossa equipa entrará em contacto consigo em breve para concluir o seu registo.",
+    back: "Voltar ao início",
   },
 };

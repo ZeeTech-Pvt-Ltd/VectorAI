@@ -18,6 +18,7 @@ gtag('js', new Date());
 <meta name="theme-color" content="#0a1e3f">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@23.1.0/build/css/intlTelInput.min.css">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script src="/v360-i18n.js"></script>
 <style>
 :root{--n950:#06132b;--n900:#0a1e3f;--n800:#0f2a56;--n700:#143a70;--green:#41d375;--green-d:#2fb862;--g50:#f6f9fc;--g100:#eef3f8;--g200:#e2e9f1;--g300:#cbd6e3;--g500:#6b7c93;--g700:#3b4a5f;--g900:#12203a;--warn:#8a5a00;--err:#c43c3c;--sh-sm:0 1px 2px #06132b0f,0 2px 6px #06132b0d;--sh-md:0 8px 24px #06132b1a;--sh-lg:0 20px 50px #06132b29;--r12:12px;--r18:18px;--r26:26px;--sans:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -28,6 +29,17 @@ a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}
 .logo i{width:32px;height:32px;border-radius:9px;background:var(--green);display:grid;place-items:center}
 .nav a.link{color:#c9d5e8;text-decoration:none;font-size:14.5px;margin-right:22px;display:none}
+.lang-switch{position:relative;display:inline-flex;margin-right:14px}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 10px;font:600 13px/1 var(--sans);cursor:pointer}
+.lang-flag{display:block;width:20px;height:15px;object-fit:cover;border-radius:2px;flex:0 0 auto}
+.lang-caret{margin-left:2px;flex:0 0 auto}
+.lang-menu{position:absolute;top:calc(100% + 6px);right:0;background:#fff;border:1px solid var(--g200);border-radius:12px;box-shadow:var(--sh-md);list-style:none;margin:0;padding:6px;min-width:158px;z-index:60;text-align:left}
+.lang-menu li{display:block}
+.lang-menu li a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font:600 14px/1 var(--sans);color:var(--n900);text-decoration:none;cursor:pointer;white-space:nowrap}
+.lang-menu li a:hover{background:var(--g100)}
+.lang-menu li.active a{color:var(--green-d)}
+[data-v="b"] .lang-btn{background:#fff;color:var(--n900);border-color:var(--g300)}
+@media(max-width:979px){.lang-btn{padding:6px 8px}.lang-code{display:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1 var(--sans);border:0;border-radius:var(--r12);padding:14px 20px;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s,box-shadow .15s}
 .btn-primary{background:var(--green);color:var(--n950);box-shadow:0 10px 24px -10px rgba(65,211,117,.8)}.btn-primary:hover{background:var(--green-d)}.btn:active{transform:translateY(1px)}
 .btn-lg{font-size:17.5px;padding:17px 24px}.btn-block{width:100%}.btn:disabled{opacity:.6;cursor:wait}
@@ -135,7 +147,23 @@ if (e.target && e.target.tagName === "FORM") fireLead(e.target);
 <body>
 <header class="navbar"><div class="wrap">
   <a class="logo" href="#top" aria-label="VectorAI360 home"><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8" stroke="#06132b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>VectorAI360</a>
-  <nav class="nav"><a class="link" href="#how">How it works</a><a class="link" href="#faq">FAQ</a><a class="btn btn-primary" href="#register" data-cta="nav">Get started</a></nav>
+  <nav class="nav"><a class="link" href="#how">How it works</a><a class="link" href="#faq">FAQ</a>
+  <div class="lang-switch" id="lang-switch">
+    <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+      <img class="lang-flag" id="lang-flag" src="/flags/gb.png" alt="" width="20" height="15"><span class="lang-code" id="lang-code">EN</span>
+      <svg class="lang-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+      <li role="option" data-lang="en"><a href="/" data-lang="en"><img class="lang-flag" src="/flags/gb.png" alt="" width="20" height="15"> EN</a></li>
+      <li role="option" data-lang="nl"><a href="/nl/" data-lang="nl"><img class="lang-flag" src="/flags/nl.png" alt="" width="20" height="15"> NL</a></li>
+      <li role="option" data-lang="fr"><a href="/fr/" data-lang="fr"><img class="lang-flag" src="/flags/fr.png" alt="" width="20" height="15"> FR</a></li>
+      <li role="option" data-lang="es"><a href="/es/" data-lang="es"><img class="lang-flag" src="/flags/es.png" alt="" width="20" height="15"> ES</a></li>
+      <li role="option" data-lang="it"><a href="/it/" data-lang="it"><img class="lang-flag" src="/flags/it.png" alt="" width="20" height="15"> IT</a></li>
+      <li role="option" data-lang="ja"><a href="/ja/" data-lang="ja"><img class="lang-flag" src="/flags/jp.png" alt="" width="20" height="15"> JA</a></li>
+      <li role="option" data-lang="pt"><a href="/pt/" data-lang="pt"><img class="lang-flag" src="/flags/pt.png" alt="" width="20" height="15"> PT</a></li>
+    </ul>
+  </div>
+  <a class="btn btn-primary" href="#register" data-cta="nav">Get started</a></nav>
 </div></header>
 
 <main id="top">
@@ -450,24 +478,27 @@ if (e.target && e.target.tagName === "FORM") fireLead(e.target);
   }
 
   /* The framed copy. Text only (the page sets textContent); `site` is the page's own name. */
-  function copyFor(name, site) {
+  function copyFor(name, site, lang) {
+    var I = window.V360_I18N || {};
     if (!name) {
       return {
-        title: site + ' · AI trading, explained in a free call',
-        description: 'Curious what an AI trading assistant would actually do? Request a free, no-obligation call with a specialist. Trading involves risk.',
+        title: (I.titles && I.titles[lang]) || (site + ' · AI trading, explained in a free call'),
+        description: (I.descriptions && I.descriptions[lang]) || 'Curious what an AI trading assistant would actually do? Request a free, no-obligation call with a specialist. Trading involves risk.',
         h1: 'What would an AI trading assistant actually do for you?',
         sub: 'Most people never get a straight answer. Request a free call and a specialist will show you how AI trading tools work, what they cost and where the risks are. Then you decide, in your own time.',
         formTitle: 'Request your free call',
         warning: ''
       };
     }
+    var T = (I.named && I.named[lang]) || (I.named && I.named.en) || {};
+    function fill(tpl) { return String(tpl || '').split('{name}').join(name); }
     return {
-      title: name + ': free specialist call before you invest',
-      description: 'Thinking about ' + name + '? Get a free, independent call with a specialist before you sign up with ' + name + ' or anyone else. Trading involves risk.',
-      h1: 'Thinking about ' + name + '? Talk to a specialist first',
-      sub: 'Get a free call before you sign up with ' + name + '. A specialist will explain how AI trading tools work, what they cost and the risks, and help you compare ' + name + ' with other options. This site is not ' + name + ' and is not connected to it.',
-      formTitle: 'Get a free call before you sign up with ' + name,
-      warning: isDenied(name) ? name + ' appears on the ASIC investor alert list. Speak to a specialist before you send any money.' : ''
+      title: fill(T.title),
+      description: fill(T.description),
+      h1: fill(T.h1),
+      sub: fill(T.sub),
+      formTitle: fill(T.formTitle),
+      warning: isDenied(name) ? fill(T.warning) : ''
     };
   }
 
@@ -488,6 +519,39 @@ var GA4_ID = 'G-XZWYKLN1M6';
 (function () {
   var C = window.VCore;
   var NAME = C.pickName(location.search, location.pathname);
+
+  /* Capture the original English text/attributes before any JS swaps copy,
+     so the translation engine can re-translate reliably on every switch. */
+  var ORIGINALS = new WeakMap();
+  var ATTR_ORIG = new WeakMap();
+  (function captureOriginals() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = w.nextNode())) ORIGINALS.set(n, n.nodeValue);
+    document.querySelectorAll('[placeholder],[aria-label]').forEach(function (el) {
+      ATTR_ORIG.set(el, {
+        ph: el.getAttribute('placeholder'),
+        ar: el.getAttribute('aria-label')
+      });
+    });
+  })();
+
+  /* Visitor language: the language folder URL (/it/, /es/, ...) wins, then
+     ?lang=, then the saved switcher choice, then the server's IP-country
+     default (data-lang), else English. */
+  var LANG = 'en';
+  (function () {
+    var pm = /^\/(en|nl|fr|es|it|ja|pt)\/?$/.exec(location.pathname);
+    if (pm) { LANG = pm[1]; return; }
+    var ql = String((/(?:^|[?&])lang=([a-z]{2})/i.exec(location.search) || [])[1] || '').toLowerCase();
+    if (/^(en|nl|fr|es|it|ja|pt)$/.test(ql)) { LANG = ql; return; }
+    try {
+      var sl = localStorage.getItem('v360_lang');
+      if (/^(en|nl|fr|es|it|ja|pt)$/.test(sl || '')) { LANG = sl; return; }
+    } catch (e) {}
+    var dl = String(document.documentElement.getAttribute('data-lang') || '').toLowerCase();
+    if (/^(en|nl|fr|es|it|ja|pt)$/.test(dl)) LANG = dl;
+  })();
   /* Stored variant: the 90-day first-party cookie ab_variant first
      (client spec), then localStorage for visitors from before the split.
      The visitor keeps whichever version they got on their first visit. */
@@ -504,9 +568,18 @@ var GA4_ID = 'G-XZWYKLN1M6';
     try { document.cookie = 'ab_variant=' + VARIANT + '; max-age=7776000; path=/; samesite=lax'; } catch (e) {}
   }
   document.documentElement.setAttribute('data-v', VARIANT);
-  var copy = C.copyFor(NAME, SITE_NAME);
-  document.title = copy.title;
-  var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', copy.description);
+  /* Title, description and the named-campaign copy, re-appliable on switch. */
+  function applyNamedCopy() {
+    var copy = C.copyFor(NAME, SITE_NAME, LANG);
+    document.title = copy.title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', copy.description);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) {
+      var k = el.getAttribute('data-copy');
+      if (k === 'warning') { if (copy.warning) { el.textContent = copy.warning; el.hidden = false; } return; }
+      if (NAME && copy[k]) el.textContent = copy[k];
+    });
+  }
+  applyNamedCopy();
   /* Version content (A/B/C/D, 25/25/25/25): the server injects
      window.V360_VERSIONS per country (a = A, the page as is; b/c/d carry
      the client's copy). The visitor's version swaps the hero headline,
@@ -540,11 +613,6 @@ var GA4_ID = 'G-XZWYKLN1M6';
       el.textContent = FORM_TITLES[VARIANT] || el.textContent;
     });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) {
-    var k = el.getAttribute('data-copy');
-    if (k === 'warning') { if (copy.warning) { el.textContent = copy.warning; el.hidden = false; } return; }
-    if (NAME && copy[k]) el.textContent = copy[k];
-  });
   var EXTRAS = C.leadExtras(NAME, VARIANT);
 
   /* Campaign offerName: <Keyword>-<src> using the ?src= value as the tag;
@@ -611,13 +679,13 @@ var GA4_ID = 'G-XZWYKLN1M6';
     function say(t, kind) { msg.textContent = t; msg.className = 'msg' + (kind ? ' ' + kind : ''); }
     function mark(names) { names.forEach(function (n) { var el = f.querySelector('[name=' + n + ']'); if (el) el.setAttribute('aria-invalid', 'true'); }); var first = f.querySelector('[aria-invalid=true]'); if (first) first.focus(); }
     function clear() { Array.prototype.forEach.call(f.querySelectorAll('[aria-invalid]'), function (el) { el.removeAttribute('aria-invalid'); }); say(''); }
-    function step(n) { if (f.getAttribute('data-step') === 'all') return; f.setAttribute('data-step', String(n)); stepname.textContent = 'Step ' + n + ' of 2'; if (n === 2) { track('step_2_view', { form: where }); tel.focus(); } else f.querySelector('[name=first_name]').focus(); }
+    function step(n) { if (f.getAttribute('data-step') === 'all') return; f.setAttribute('data-step', String(n)); stepname.textContent = TL('step').split('{n}').join(n); if (n === 2) { track('step_2_view', { form: where }); tel.focus(); } else f.querySelector('[name=first_name]').focus(); }
     f.querySelector('.next').addEventListener('click', function () {
       clear();
       var bad = [];
       ['first_name', 'last_name'].forEach(function (n) { if (!f.elements[n].value.trim()) bad.push(n); });
       if (!EMAIL.test(f.elements.email.value.trim())) bad.push('email');
-      if (bad.length) { mark(bad); say('Please fill in your ' + bad.map(function (n) { return n.replace('_', ' '); }).join(', ') + '.', 'err'); return; }
+      if (bad.length) { mark(bad); say(TL('fillIn').split('{fields}').join(bad.map(function (n) { return TLField(FIELD_KEYS[n] || 'email'); }).join(', ')), 'err'); return; }
       step(2);
     });
     f.querySelector('.back').addEventListener('click', function () { clear(); step(1); });
@@ -628,7 +696,7 @@ var GA4_ID = 'G-XZWYKLN1M6';
         var miss = [];
         ['first_name', 'last_name'].forEach(function (n) { if (!f.elements[n].value.trim()) miss.push(n); });
         if (!EMAIL.test(f.elements.email.value.trim())) miss.push('email');
-        if (miss.length) { clear(); mark(miss); say('Please fill in your ' + miss.map(function (n) { return n.replace('_', ' '); }).join(', ') + '.', 'err'); return; }
+        if (miss.length) { clear(); mark(miss); say(TL('fillIn').split('{fields}').join(miss.map(function (n) { return TLField(FIELD_KEYS[n] || 'email'); }).join(', ')), 'err'); return; }
       }
       clear();
       ['first_name', 'last_name'].forEach(function (n) {
@@ -640,7 +708,7 @@ var GA4_ID = 'G-XZWYKLN1M6';
       var e164 = null;
       try { e164 = iti ? iti.getNumber() : null; } catch (e2) { e164 = null; }
       var phoneVal = e164 || (tel ? tel.value.trim() : '');
-      if (!phoneVal) { say('Please enter a valid phone number.', 'err'); if (tel) tel.focus(); return; }
+      if (!phoneVal) { say(TL('phoneRequired'), 'err'); if (tel) tel.focus(); return; }
 
       /* Lead payload: camelCase fields + custom campaign fields. */
       var data = {
@@ -654,7 +722,7 @@ var GA4_ID = 'G-XZWYKLN1M6';
         custom3: VARIANT
       };
 
-      var btn = f.querySelector('button[type=submit]'); btn.disabled = true; say('Sending...');
+      var btn = f.querySelector('button[type=submit]'); btn.disabled = true; say(TL('sending'));
       track('submit_attempt', { form: where });
       fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { s: r.status, j: j }; }); })
@@ -664,8 +732,8 @@ var GA4_ID = 'G-XZWYKLN1M6';
           if (r.j && r.j.status === 'error') {
             track('submit_error', { form: where, code: r.s });
             var msg = r.j.message || '';
-            if (r.s === 429 || /limit|many|attempt|reached/i.test(msg)) msg = 'Too many attempts - please wait a few minutes and try again.';
-            say(msg || 'Something went wrong on our side. Please try again in a moment.', 'err');
+            if (r.s === 429 || /limit|many|attempt|reached/i.test(msg)) msg = TL('tooMany');
+            say(msg || TL('serverError'), 'err');
             return;
           }
           if (r.s >= 200 && r.s < 300) {
@@ -674,9 +742,9 @@ var GA4_ID = 'G-XZWYKLN1M6';
             return;
           }
           track('submit_error', { form: where, code: r.s });
-          say('Something went wrong. Please try again in a few minutes.', 'err');
+          say(TL('genericError'), 'err');
         })
-        .catch(function () { track('submit_error', { form: where, code: 'network' }); say('Something went wrong. Please try again in a few minutes.', 'err'); })
+        .catch(function () { track('submit_error', { form: where, code: 'network' }); say(TL('genericError'), 'err'); })
         .then(function () { btn.disabled = false; });
     });
   });
@@ -705,6 +773,132 @@ var GA4_ID = 'G-XZWYKLN1M6';
     s.onload = function () { try { initIti(); } catch (e) { /* keep the raw input as fallback */ } };
     document.head.appendChild(s);
   })();
+
+  /* --- Translation engine (window.V360_I18N, loaded in the head) ---
+     Every text node's original English value is kept in ORIGINALS, so
+     switching languages always restores English first and then applies the
+     new dictionary — repeated switches never get stuck. */
+  var FIELD_KEYS = { first_name: 'firstName', last_name: 'lastName', email: 'email', phone: 'phone' };
+  function TL(key) {
+    var m = (window.V360_I18N && window.V360_I18N.messages && window.V360_I18N.messages[LANG]) || {};
+    return m[key] || key;
+  }
+  function TLField(key) {
+    var w = (window.V360_I18N && window.V360_I18N.fieldWords && window.V360_I18N.fieldWords[LANG]) || {};
+    return w[key] || key;
+  }
+  function applyLang(lang, named) {
+    var I = window.V360_I18N || {};
+    var D = I.dicts && I.dicts[lang];
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('data-lang', lang);
+    if (D) {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var el = node.parentNode;
+        if (!el) return;
+        if (el.closest && el.closest('script,style,.lang-menu,.lang-btn,.msg,.stepname' + (named ? ',[data-copy]' : ''))) return;
+        var orig = ORIGINALS.get(node);
+        if (orig === undefined) {
+          ORIGINALS.set(node, node.nodeValue);
+          orig = node.nodeValue;
+        }
+        node.nodeValue = orig;
+        var t = orig.trim();
+        if (!t || !D[t] || D[t] === t) return;
+        node.nodeValue = orig.replace(t, D[t]);
+      });
+      document.querySelectorAll('[aria-label]').forEach(function (el) {
+        var o = ATTR_ORIG.get(el);
+        var la = o ? o.ar : el.getAttribute('aria-label');
+        if (!la) return;
+        if (!o) ATTR_ORIG.set(el, { ph: el.getAttribute('placeholder'), ar: la });
+        if (D[la]) el.setAttribute('aria-label', D[la]);
+      });
+      document.querySelectorAll('input[placeholder]').forEach(function (el) {
+        var o = ATTR_ORIG.get(el);
+        var ph = o ? o.ph : el.getAttribute('placeholder');
+        if (!ph) return;
+        if (!o) ATTR_ORIG.set(el, { ph: ph, ar: el.getAttribute('aria-label') });
+        if (D[ph]) el.setAttribute('placeholder', D[ph]);
+      });
+    }
+    document.querySelectorAll('.stepname').forEach(function (el) {
+      el.textContent = TL('step').split('{n}').join(1);
+    });
+    if (!named) {
+      if (I.titles && I.titles[lang]) document.title = I.titles[lang];
+      if (I.descriptions && I.descriptions[lang]) {
+        var md = document.querySelector('meta[name=description]');
+        if (md) md.setAttribute('content', I.descriptions[lang]);
+      }
+    }
+    if (I.langs) {
+      for (var i = 0; i < I.langs.length; i++) {
+        if (I.langs[i].code === lang) {
+          var f = document.getElementById('lang-flag');
+          var c = document.getElementById('lang-code');
+          if (f) f.src = '/flags/' + (I.langs[i].flagFile || lang) + '.png';
+          if (c) c.textContent = lang.toUpperCase();
+        }
+      }
+      var menu = document.getElementById('lang-menu');
+      if (menu) menu.querySelectorAll('li').forEach(function (li) {
+        li.classList.toggle('active', li.getAttribute('data-lang') === lang);
+      });
+    }
+  }
+
+  /* --- Language switcher (flags in the header) --- */
+  var langBtn = document.getElementById('lang-btn');
+  var langMenu = document.getElementById('lang-menu');
+  function toggleLangMenu(force) {
+    if (!langBtn || !langMenu) return;
+    var open = typeof force === 'boolean' ? force : langMenu.hidden;
+    langMenu.hidden = !open;
+    langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if (langBtn && langMenu) {
+    langBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleLangMenu();
+    });
+    langMenu.querySelectorAll('li').forEach(function (li) {
+      li.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t && t.closest && t.closest('a')) e.preventDefault();
+        var l = li.getAttribute('data-lang');
+        if (!l) return;
+        LANG = l;
+        try {
+          localStorage.setItem('v360_lang', l);
+          document.cookie = 'v360_lang=' + l + '; max-age=31536000; path=/; samesite=lax';
+        } catch (e2) {}
+        if (NAME) applyNamedCopy();
+        applyLang(l, !!NAME);
+        toggleLangMenu(false);
+        /* Update the URL to the language folder (for sharing and crawlers). */
+        var a = li.querySelector('a');
+        var href = a ? a.getAttribute('href') : null;
+        if (href && location.pathname !== href) {
+          try { history.pushState({}, '', href); } catch (e3) {}
+        }
+      });
+    });
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('.lang-switch')) return;
+      toggleLangMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') toggleLangMenu(false);
+    });
+  }
+
+  /* Translate the final rendered copy (after variant + named copy swaps). */
+  applyLang(LANG, !!NAME);
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-cta]'), function (a) { a.addEventListener('click', function () { track('cta_click', { cta: a.getAttribute('data-cta') }); }); });
 
