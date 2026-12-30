@@ -103,6 +103,17 @@
     pt: { phoneRequired: 'Introduza um número de telefone válido.', sending: 'A enviar...', thanks: 'Obrigado. Um especialista ligar-lhe-á, normalmente dentro de um dia útil.', genericError: 'Algo correu mal. Tente novamente dentro de alguns minutos.', serverError: 'Algo correu mal do nosso lado. Tente novamente dentro de momentos.', tooMany: 'Demasiadas tentativas - aguarde alguns minutos e tente novamente.', fillIn: 'Preencha: {fields}.', step: 'Passo {n} de 2' }
   };
 
+  /* intl-tel-input country search placeholder per language. */
+  var SEARCH_PLACEHOLDERS = {
+    en: 'Search',
+    nl: 'Zoeken',
+    fr: 'Rechercher',
+    es: 'Buscar',
+    it: 'Cerca',
+    ja: '検索',
+    pt: 'Pesquisar'
+  };
+
   /* Field names used in validation messages. */
   var FIELD_WORDS = {
     en: { firstName: 'first name', lastName: 'last name', email: 'email', phone: 'phone number' },
@@ -328,7 +339,7 @@
     'Do I have to open an account?': 'Dois-je ouvrir un compte ?',
     'No. The call is for information. You can say no, ask for time, or stop at any point.': 'Non. L’appel est purement informatif. Vous pouvez dire non, demander un délai ou arrêter à tout moment.',
     'Who will call me, and when?': 'Qui m’appellera, et quand ?',
-    'A specialist from our team, usually within one working day, on the number you give. If we miss you we may try again or email you.': 'Un spécialiste de notre équipe, généralement sous un jour ouvré, au numéro que vous donnez. Si nous vous manquons, nous réessaierons ou vous enverrons un e-mail.',
+    'A specialist from our team, usually within one working day, on the number you give. If we miss you we may try again or email you.': 'Un spécialiste de notre équipe, généralement sous un jour ouvré, au numéro que vous donnez. Si nous n’arrivons pas à vous joindre, nous réessaierons ou vous enverrons un e-mail.',
     'Can AI trading guarantee a profit?': 'Le trading par IA peut-il garantir un bénéfice ?',
     'No. Trading involves risk and you can lose money. AI tools can help you follow the market but cannot predict it, and past results do not predict future results.': 'Non. Le trading comporte des risques et vous pouvez perdre de l’argent. Les outils IA peuvent vous aider à suivre le marché mais ne peuvent pas le prédire, et les résultats passés ne préjugent pas des résultats futurs.',
     'What happens to my details?': 'Que deviennent mes informations ?',
@@ -874,6 +885,7 @@
     named: NAMED,
     messages: MESSAGES,
     fieldWords: FIELD_WORDS,
+    searchPlaceholders: SEARCH_PLACEHOLDERS,
     dicts: { en: {}, nl: D.nl, fr: D.fr, es: D.es, it: D.it, ja: D.ja, pt: D.pt }
   };
 })();

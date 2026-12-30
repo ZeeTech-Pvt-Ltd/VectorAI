@@ -40,6 +40,7 @@ a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .lang-menu li.active a{color:var(--green-d)}
 [data-v="b"] .lang-btn{background:#fff;color:var(--n900);border-color:var(--g300)}
 @media(max-width:979px){.lang-btn{padding:6px 8px}.lang-code{display:none}}
+@media(max-width:479px){.navbar .wrap{gap:6px;padding:0 12px}.logo{font-size:15px;gap:6px}.logo i{width:26px;height:26px}.lang-switch{margin-right:0}.lang-btn{padding:6px 7px}.nav a.btn{padding:9px 10px;font-size:13px;white-space:nowrap}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1 var(--sans);border:0;border-radius:var(--r12);padding:14px 20px;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s,box-shadow .15s}
 .btn-primary{background:var(--green);color:var(--n950);box-shadow:0 10px 24px -10px rgba(65,211,117,.8)}.btn-primary:hover{background:var(--green-d)}.btn:active{transform:translateY(1px)}
 .btn-lg{font-size:17.5px;padding:17px 24px}.btn-block{width:100%}.btn:disabled{opacity:.6;cursor:wait}
@@ -754,6 +755,29 @@ var GA4_ID = 'G-XZWYKLN1M6';
   var ITI_JS = 'https://cdn.jsdelivr.net/npm/intl-tel-input@23.1.0/build/js/intlTelInput.min.js';
   var ITI_UTILS = 'https://cdn.jsdelivr.net/npm/intl-tel-input@23.1.0/build/js/utils.js';
   var itiInputs = Array.prototype.slice.call(document.querySelectorAll('input[name=phone]'));
+  /* Country names in the phone dropdown come from the library in English —
+     localize them with Intl.DisplayNames, and the search box placeholder
+     per language. Re-applied whenever the dropdown opens or the language
+     changes. */
+  var SEARCH_PL = (window.V360_I18N && window.V360_I18N.searchPlaceholders) || {};
+  function localizeItiCountries() {
+    var regionNames = null;
+    try { regionNames = new Intl.DisplayNames([LANG], { type: 'region' }); } catch (e) { regionNames = null; }
+    document.querySelectorAll('.iti__country').forEach(function (li) {
+      var cc = li.getAttribute('data-country-code');
+      var nameEl = li.querySelector('.iti__country-name');
+      if (cc && nameEl && regionNames) {
+        try {
+          var n = regionNames.of(cc.toUpperCase());
+          if (n && n !== cc) nameEl.textContent = n;
+        } catch (e2) {}
+      }
+    });
+    var sp = SEARCH_PL[LANG] || 'Search';
+    document.querySelectorAll('.iti__search-input').forEach(function (el) {
+      el.placeholder = sp;
+    });
+  }
   function initIti() {
     itiInputs.forEach(function (input) {
       window.intlTelInput(input, {
@@ -762,9 +786,12 @@ var GA4_ID = 'G-XZWYKLN1M6';
         separateDialCode: true,
         strictMode: true,
         showFlags: true,
-        autoPlaceholder: 'aggressive'
+        autoPlaceholder: 'aggressive',
+        i18n: { searchPlaceholder: (SEARCH_PL[LANG] || 'Search') }
       });
+      input.addEventListener('open:countrydropdown', localizeItiCountries);
     });
+    localizeItiCountries();
   }
   (function loadIti() {
     var s = document.createElement('script');
@@ -828,6 +855,7 @@ var GA4_ID = 'G-XZWYKLN1M6';
     document.querySelectorAll('.stepname').forEach(function (el) {
       el.textContent = TL('step').split('{n}').join(1);
     });
+    localizeItiCountries();
     if (!named) {
       if (I.titles && I.titles[lang]) document.title = I.titles[lang];
       if (I.descriptions && I.descriptions[lang]) {
