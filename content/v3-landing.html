@@ -636,6 +636,13 @@ var GA4_ID = 'G-XZWYKLN1M6';
   if (COUNTRY === 'GB' || COUNTRY === 'AU') OFFER_NAME = 'VectorAI360-' + COUNTRY + '-' + SRC_TAG;
   var F_KEYWORD = C.camelKeyword(qparam('f'));
   if (F_KEYWORD) OFFER_NAME = F_KEYWORD.replace(/ /g, '') + '-' + SRC_TAG;
+  /* Banner attribution (review page banners): appended to custom2 only.
+     offerName stays exactly as it would be without the banner params. */
+  var BANNER_SUFFIX = '';
+  try {
+    var bq = qparam('banner'), sq = qparam('size'), pq = qparam('source_page');
+    if (bq && sq && pq) BANNER_SUFFIX = '|banner=' + bq + '|size=' + sq + '|page=' + pq;
+  } catch (e) { /* keep custom2 as the plain URL */ }
   window.dataLayer = window.dataLayer || [];
   if (GA4_ID) {
     var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID); document.head.appendChild(g);
@@ -719,7 +726,7 @@ var GA4_ID = 'G-XZWYKLN1M6';
         phone: phoneVal,
         offerName: OFFER_NAME,
         custom1: location.origin + '/',
-        custom2: location.href,
+        custom2: location.href + BANNER_SUFFIX,
         custom3: VARIANT
       };
 
